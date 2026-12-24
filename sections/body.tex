@@ -1,0 +1,24 @@
+% sections/body.tex -- section order shared by all three versions.
+% Version-specific content lives inside the section files (\iffullcv / \iflongcv / \ifshortcv).
+\begin{small}
+\input{sections/header}
+\input{sections/education}
+\input{sections/appointments}
+\input{sections/awards}
+\input{sections/publications}
+\input{sections/funding}
+\input{sections/talks}
+\input{sections/media}
+\input{sections/teaching}
+\input{sections/theses}
+\input{sections/service}
+%\end{footnotesize}
+\end{small}
+
+% Publication counts for the "At a glance" box and the Google Scholar line
+% (written to the .aux file; available from the second LaTeX run).
+\cvdocount{journal}{type=article}
+\cvdocount{conference}{type=inproceedings}
+\cvdocount{preprint}{type=unpublished}
+\cvdocount{chapter}{type=incollection}
+\cvdocount{editorial}{type=misc}

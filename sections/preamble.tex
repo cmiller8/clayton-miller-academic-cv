@@ -1,0 +1,145 @@
+% sections/preamble.tex -- shared preamble (look & fonts from legacy/CV_2026-12.tex) + biblatex setup.
+% Loaded by cv-full.tex, cv-long.tex and cv-short.tex after the version toggles are set.
+%                             Curriculum Vitae                               %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\topmargin-2.0cm
+\advance\oddsidemargin-2.4cm
+\advance\evensidemargin-1.2cm
+\textheight9.22in
+\textwidth6.4in
+\newcommand\bb[1]{\mbox{\em #1}}
+%\def\baselinestretch{1.25}
+\def\baselinestretch{1.0}
+
+\usepackage{multicol}
+% The use of the times package forces the use of the type-1 times
+% roman font, but the times roman font does not look nice.
+% Besides the times roman font still does not print correctly on
+% the dopy printer.
+%\usepackage{times}
+
+\usepackage{silence}
+\WarningFilter{latex}{You have requested package}
+\usepackage{fancyhdr}
+\usepackage{origpagecounting}
+\usepackage[dvips]{color}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{lineno}
+\usepackage{graphicx}
+\usepackage{etaremune}
+\usepackage{wrapfig}
+
+
+\newcounter{myEnumCounter}
+\newcounter{mySaveCounter}
+\renewenvironment{enumerate}{%
+  \begin{list}{\arabic{myEnumCounter}.}{\usecounter{myEnumCounter}%
+  \setcounter{myEnumCounter}{\value{mySaveCounter}}}
+  }{%
+  \setcounter{mySaveCounter}{\value{myEnumCounter}}\end{list}%
+}
+\newcommand\myEnumReset{\setcounter{mySaveCounter}{0}}
+
+% The old enumerate environment is rewritten, so you need no special command to
+% start continuing counting. With the command \myEnumReset you can Reset the couter
+% at any place in the text.
+
+% http://www.educat.hu-berlin.de/~voss/lyx/list/enum.phtml
+
+\definecolor{gray}{rgb}{0.4,0.4,0.4}
+
+%==============================================================================
+% Version toggles (set in the entry files)
+%   \fullcvtrue  -> cv-full  (master record, every entry, chronological)
+%   \longcvtrue  -> cv-long  (polished, top 10 per subtheme)
+%   \shortcvtrue -> cv-short (polished, top 5 per subtheme, SMU website)
+% \ifpolishedcv is true for both polished versions.
+%==============================================================================
+\newif\ifpolishedcv
+\iffullcv\polishedcvfalse\else\polishedcvtrue\fi
+
+\usepackage{etoolbox}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage[most]{tcolorbox}
+
+%==============================================================================
+% Publications: pubs.bib via biblatex + biber
+%==============================================================================
+\usepackage[backend=biber, sorting=none, maxnames=999, minnames=999,
+            uniquename=false, uniquelist=false, datamodel=cvdata,
+            doi=false, isbn=false, eprint=false, url=true]{biblatex}
+\addbibresource{pubs.bib}
+
+% Author lists: names are stored literally ({Zhang W}); annotations mark
+%   me            -> bold (Miller C)
+%   corresponding -> trailing * (corresponding author, NOT first author)
+% In polished versions (\cvtrunctrue) the list is cut after \value{cvmaxnames}
+% names, but my position and the corresponding author are always kept.
+\newif\ifcvtrunc
+\newif\ifcvlinktitle
+\newcounter{cvmaxnames}\setcounter{cvmaxnames}{6}
+\newtoggle{cvskip}
+\renewcommand*{\multinamedelim}{}
+\renewcommand*{\finalnamedelim}{}
+\makeatletter
+\newcommand*{\cv@name}{%
+  \namepartfamily\ifitemannotation{corresponding}{*}{}}
+\DeclareNameFormat{cvauthor}{%
+  \ifnumequal{\value{listcount}}{1}{\global\togglefalse{cvskip}}{}%
+  \def\cv@show{1}%
+  \ifcvtrunc
+    \ifnumgreater{\value{listcount}}{\value{cvmaxnames}}{\def\cv@show{0}}{}%
+    \ifitemannotation{me}{\def\cv@show{1}}{}%
+    \ifitemannotation{corresponding}{\def\cv@show{1}}{}%
+  \fi
+  \ifnum\cv@show=1
+    \ifnumgreater{\value{listcount}}{1}{\iftoggle{cvskip}{, \ldots, }{, }}{}%
+    \global\togglefalse{cvskip}%
+    \ifitemannotation{me}{\textbf{\cv@name}}{\cv@name}%
+  \else
+    \global\toggletrue{cvskip}%
+  \fi
+  \ifnumequal{\value{listcount}}{\value{liststop}}{\iftoggle{cvskip}{, et al}{}}{}}
+\makeatother
+
+\DeclareFieldFormat*{title}{\mkbibemph{#1}}
+\DeclareFieldFormat{url}{\url{#1}}
+\newbibmacro{cv:title}{%
+  \ifcvlinktitle
+    \iffieldundef{doi}
+      {\iffieldundef{url}
+         {\printfield{title}}
+         {\href{\thefield{url}}{\printfield{title}}}}
+      {\href{https://doi.org/\thefield{doi}}{\printfield{title}}}%
+  \else
+    \printfield{title}%
+  \fi}
+\newbibmacro{cv:entry}{%
+  \printnames[cvauthor]{author}\addperiod\space
+  \usebibmacro{cv:title}\addperiod\space
+  \printfield{venue}%
+  \ifcvlinktitle\else\setunit{\space}\printfield{url}\fi
+  \finentry}
+\renewcommand*{\finentrypunct}{}
+\renewcommand*{\bibfont}{}% inherit \small from the CV body
+\BiblatexSplitbibDefernumbersWarningOff
+\newcommand*{\cvdeclaredriver}[1]{\DeclareBibliographyDriver{#1}{\usebibmacro{cv:entry}}}
+\forcsvlist{\cvdeclaredriver}{article,inproceedings,unpublished,incollection,misc}
+
+% Reverse-numbered list identical to the legacy etaremune lists
+\defbibenvironment{cvfull}{\begin{etaremune}}{\end{etaremune}}{\item}
+% Polished lists: plain bullets
+\defbibenvironment{cvpolished}{\begin{itemize}\setlength{\itemsep}{1pt}}{\end{itemize}}{\item}
+
+% Counting entries (written to .aux and available on the next run as \cvcount{name})
+\newcounter{cvcnt}
+\defbibenvironment{cvcountenv}{\setcounter{cvcnt}{0}}{}{\stepcounter{cvcnt}}
+\makeatletter
+\newcommand*{\cvdocount}[2]{%
+  \setbox0\vbox{\printbibliography[#2,env=cvcountenv,heading=none]}%
+  \immediate\write\@auxout{\string\csgdef{cvn@#1}{\the\value{cvcnt}}}}
+\newcommand*{\cvcount}[1]{\ifcsdef{cvn@#1}{\csuse{cvn@#1}}{\textbf{??}}}
+\makeatother

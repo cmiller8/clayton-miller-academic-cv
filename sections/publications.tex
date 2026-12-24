@@ -1,0 +1,48 @@
+% sections/publications.tex -- all publication lists are generated from pubs.bib.
+%   cv-full : chronological lists per type, numbered newest-first (legacy layout)
+%   polished: themed, ranked lists written by scripts/rank_pubs.py into
+%             generated/pubs_long.tex and generated/pubs_short.tex
+\nocite{*}
+\subsection*{Research}
+\hrule
+\vspace{0.2cm}
+
+\iffullcv
+% \pagebreak
+\subsubsection*{Peer-reviewed Publications in International Journals}
+* = Corresponding Author
+
+\printbibliography[type=article,heading=none,env=cvfull]
+
+\subsubsection*{Peer-reviewed Publications in International Conferences}
+\printbibliography[type=inproceedings,heading=none,env=cvfull]
+
+\subsubsection*{Preprints and Manuscripts Under Review}
+\printbibliography[type=unpublished,heading=none,env=cvfull]
+
+\subsubsection*{Book Chapters}
+\printbibliography[type=incollection,heading=none,env=cvfull]
+
+\subsubsection*{Editorials}
+\printbibliography[type=misc,heading=none,env=cvfull]
+\else
+\cvtrunctrue\cvlinktitletrue
+\iflongcv\InputIfFileExists{generated/pubs_long.tex}{}{\textbf{[generated/pubs\_long.tex missing: run scripts/rank\_pubs.py]}}\fi
+\ifshortcv\InputIfFileExists{generated/pubs_short.tex}{}{\textbf{[generated/pubs\_short.tex missing: run scripts/rank\_pubs.py]}}\fi
+\cvtruncfalse\cvlinktitlefalse
+\fi
+
+
+
+% \subsubsection*{Data Sets and Software}
+% \begin{etaremune}
+% \item
+% Miller C, Kathirgamanathan A, Picchetti B, Arjunan P, Park JY, Nagy Z, et al., \emph{\textbf{Building Data Genome 2 Project}}, buds-lab/building-data-genome-project-2: v1.0. Zenodo; 2020. \url{http://dx.doi.org/10.5281/ZENODO.3887306}
+% \item
+% Tartarini F, Miller C, Schiavon S., \emph{\textbf{Project Cozie Apple Watch}}, LGPL-3.0 License, 2020. \url{https://github.com/cozie-app/cozie-apple}
+% \item
+% Jayathissa P, Miller C, Tartarini F., \emph{\textbf{Project Cozie Fitbit}}, LGPL-3.0 License, 2020. \url{https://github.com/cozie-app/cozie}
+% \end{etaremune}
+
+% \pagebreak
+%==================

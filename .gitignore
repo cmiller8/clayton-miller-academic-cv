@@ -12,3 +12,12 @@
 # OS / editor
 .DS_Store
 .ipynb_checkpoints/
+
+# biblatex / biber build artifacts
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+
+# Python
+__pycache__/

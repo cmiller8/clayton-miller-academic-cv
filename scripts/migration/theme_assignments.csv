@@ -1,0 +1,163 @@
+key,section,year,first_author,title,theme,subtheme,flag,note
+Zhang2026-field,journal,2026,Zhang W,Field evaluation of dynamic bedroom air-temperature control for sleep in real homes: implementation fidelity and exploratory sleep outcomes,A,A2,,
+Alva2026-potential,journal,2026,Alva P,Potential recyclable materials in buildings: A framework for greenhouse gas emissions assessment of residential buildings in Singapore,B,B4,,
+Bayer2026-optimizing,journal,2026,Bayer DR,Optimizing heat pump and electric vehicle flexibility through predictive home energy management systems within urban energy digital twins,B,B4,,
+Parkinson2026-questions,journal,2026,Parkinson T,Ten questions concerning low-cost indoor air quality sensors: Perspectives from research and practice,A,A1,,
+Gu2026-post,journal,2026,Gu H,An ex-post analysis framework for assessing the effectiveness and driving factors of green building certification adoption: A case study of Singapore,B,B1,,
+Cheng2026-walking,journal,2026,Cheng S,Walking through green and grey: Exploring sequential exposure and multisensory environmental effects on psychological restoration,A,A3,,
+Lei2026-multidimensional,journal,2026,Lei B,Multidimensional analysis of human outdoor comfort: Integrating just-in-time adaptive interventions (JITAIs) in urban digital twins,A,A3,A/B,JITAI nudging links to A2; outdoor comfort/UDT focus
+Lien2025-cross,journal,2025,Lien SK,Cross-domain disaggregation of electricity for heating in all-electric school buildings – learning from school buildings with district heating,B,B1,,
+Vittori2025-brick,journal,2025,Vittori F,BIM-to-BRICK: Using graph modeling for IoT/BMS and spatial semantic data interoperability within digital data models of buildings,B,B3,,
+Rehmann2025-enhancing,journal,2025,Rehmann F,"Enhancing urban energy modeling: A case study of data acquisition, enrichment, and evaluation in Berlin",B,B4,,
+Miller2025-make,journal,2025,Miller C,Make yourself comfortable: Nudging urban heat and noise mitigation with smartwatch-based Just-in-time Adaptive Interventions (JITAI),A,A2,,
+Yap2025-revealing,journal,2025,Yap W,Revealing building operating carbon dynamics for multiple cities,B,B4,,
+Zhong2025-sensors,journal,2025,Zhong S,Sensors and sensibilities: Exploring interactions for habitat comfort with an environmental-physiological sensing eyewear in the wild,A,A1,,
+Abdelrahman2025-digital,journal,2025,Abdelrahman M,"What is a Digital Twin anyway? Deriving the definition for the built environment from over 15,000 scientific publications",B,B3,A/B,Digital-twin definition (text mining); spans both themes
+Zhang2025-recommender,journal,2025,Zhang W,Recommender systems and reinforcement learning for human-building interaction and context aware support: A text mining-driven review of scientific literature,A,A4,A/B,Review of recommender/RL for human-building interaction; could sit in B (ML)
+Daemei2025-gamification,journal,2025,Daemei AB,Gamification for air quality education: A systematic literature review,,UNASSIGNED,,Air-quality education gamification review; fits neither theme
+Chwalek2024-dataset,journal,2024,Chwalek P,A dataset exploring urban comfort through novel wearables and environmental surveys,A,A3,,
+Dabirian2024-gaussian,journal,2024,Dabirian S,Gaussian-based plug load profile prediction in non-residential buildings archetype,B,B1,,
+Alva2024-mitigating,journal,2024,Alva P,Mitigating operational greenhouse gas emissions in ageing residential buildings using an Urban Digital Twin dashboard,B,B4,,
+Fu2024-creating,journal,2024,Fu C,Creating synthetic energy meter data using conditional diffusion and building metadata,B,B2,,
+MosteiroRomero2024-driven,journal,2024,Mosteiro-Romero M,A data-driven agent-based model of occupants’ thermal comfort behaviors for the planning of district-scale flexible work arrangements,A,A4,A/B,Occupant behaviour ABM for district-scale planning; could be B4
+Liguori2024-opening,journal,2024,Liguori A,Opening the Black Box: Towards inherently interpretable energy data imputation models using building physics insight,B,B2,,
+Canaydin2024-interpretable,journal,2024,Canaydin A,Interpretable domain-informed and domain-agnostic features for supervised and unsupervised learning on building energy demand data,B,B1,,
+Martin2024-infrared,journal,2024,Martin M,InfraRed Investigation in Singapore (IRIS) Observatory: Urban heat island contributors and mitigators analysis using neighborhood-scale thermal imaging,A,A3,,
+Ramani2024-semantic,journal,2024,Ramani V,Semantic segmentation of longitudinal thermal images for identification of hot and cool spots in urban areas,A,A3,,
+Lei2024-experimental,journal,2024,Lei Y,Experimental evaluation of thermal adaptation and transient thermal comfort in a tropical mixed-mode ventilation context,A,A1,,
+Hepf2024-international,journal,2024,Hepf C,International comparison of weather and emission predictive building control,B,B6,,Predictive building control (weather/emissions)
+Fu2024-filling,journal,2024,Fu C,Filling time-series gaps using image techniques: Multidimensional context autoencoder approach for building energy data imputation,B,B2,,
+Lin2023-district,journal,2023,Lin S,District-scale surface temperatures generated from high-resolution longitudinal thermal infrared images,A,A3,,
+Lorenz2023-repository,journal,2023,Lorenz C-L,A repository of occupant-centric control case studies: Survey development and database overview,A,A4,,
+Nagy2023-questions,journal,2023,Nagy Z,Ten questions concerning occupant-centric control and operations,A,A4,,
+Kazmi2023-questions,journal,2023,Kazmi H,Ten questions concerning data-driven modelling and forecasting of operational energy demand at building and urban scale,B,B1,,
+Peng2023-experimental,journal,2023,Peng Y,Experimental assessment of thermal and acoustics interactions on occupant comfort in mixed-mode buildings,A,A1,,
+Liu2023-human,journal,2023,Liu P,Towards Human-centric Digital Twins: Leveraging Computer Vision and Graph Models to Predict Outdoor Comfort,A,A3,,
+MosteiroRomero2023-elastic,journal,2023,Mosteiro-Romero M,Elastic buildings: Calibrated district-scale simulation of occupant-flexible campus operation for hybrid work optimization,A,A4,A/B,District-scale simulation of occupant-flexible campus; could be B4
+Ramani2023-longitudinal,journal,2023,Ramani V,Longitudinal thermal imaging for scalable non-residential HVAC and occupant behaviour characterization,A,A3,A/B,Thermal imaging of HVAC/occupant behaviour; could be B1
+Jin2023-review,journal,2023,Jin X,A review and reflection on open datasets of city-level building energy use and their applications,B,B3,,
+Tekler2023-hybrid,journal,2023,Tekler ZD,A hybrid active learning framework for personal thermal comfort models,A,A1,,
+Teitelbaum2023-highway,journal,2023,Teitelbaum E,Highway to the Comfort Zone: History of the Psychrometric Chart,A,A1,,weak fit: history of psychrometric chart (comfort theory)
+Quintana2023-cohort,journal,2023,Quintana M,Cohort comfort models — Using occupant’s similarity to predict personal thermal preference with less data,A,A1,,
+Tartarini2022-personal,journal,2022,Tartarini F,Personal comfort models based on a 6-month experiment using environmental parameters and data from wearables,A,A1,,
+Chinazzo2022-quality,journal,2022,Chinazzo G,Quality criteria for multi-domain studies in the indoor environment: Critical review towards research guidelines and recommendations,A,A1,,
+Pantelic2022-transformational,journal,2022,Pantelic J,Transformational IoT sensing for air pollution and thermal exposures,A,A1,,
+Martin2022-infrared,journal,2022,Martin M,Infrared thermography in the built environment: A multi-scale review,A,A3,,
+Quintana2022-aldi,journal,2022,Quintana M,ALDI\texttt{+}\texttt{+}: Automatic and parameter-less discord and outlier detection for building energy load profiles,B,B2,,
+Salamone2022-cost,journal,2022,Salamone F,Low-cost thermohygrometers to assess thermal comfort in the built environment: A laboratory evaluation of their measurement performance,A,A1,,
+Leprince2022-fifty,journal,2022,Leprince J,Fifty shades of grey: Automated stochastic model identification of building heat dynamics,B,B6,,
+Abdelrahman2022-targeting,journal,2022,Abdelrahman MM,Targeting occupant feedback using digital twins: Adaptive spatial–temporal thermal preference sampling to optimize personal comfort models,A,A1,,
+Kazmi2022-energy,journal,2022,Kazmi H,"Energy balances, thermal performance, and heat stress: Disentangling occupant behaviour and weather influences in a Dutch net-zero energy neighborhood",B,B4,A/B,Net-zero neighbourhood energy balances AND heat stress; could be A2
+Miller2022-limitations,journal,2022,Miller C,Limitations of machine learning for building energy prediction: ASHRAE Great Energy Predictor III Kaggle competition error analysis,B,B1,,
+Fu2022-google,journal,2022,Fu C,Using Google Trends as a proxy for occupant behavior to predict building energy consumption,B,B1,,
+Abdelrahman2022-personal,journal,2022,Abdelrahman MM,Personal thermal comfort models using digital twins: Preference prediction with BIM-extracted spatial–temporal proximity data from Build2Vec,A,A1,A/B,Build2Vec spatial data for comfort models; could be B3
+Arjunan2022-beem,journal,2022,Arjunan P,BEEM: Data-driven building energy bEnchMarking for Singapore,B,B1,,
+Leprince2021-mining,journal,2021,Leprince J,"Data mining cubes for buildings, a generic framework for multidimensional analytics of building performance data",B,B3,,
+Gunay2021-occupant,journal,2021,Gunay B,Using Occupant-Centric Control for Commercial HVAC Systems,A,A4,,
+Roth2021-uncertainty,journal,2021,Roth J,"Uncertainty Matters: Bayesian probabilistic forecasting for residential smart meter prediction, segmentation, and behavioral measurement and verification",B,B1,,
+Abdelrahman2021-science,journal,2021,Abdelrahman MM,Data science for building energy efficiency: A comprehensive text-mining driven review of scientific literature,B,B1,,Text-mining review of data science for energy efficiency
+Joshi2021-review,journal,2021,Joshi A,Review of machine learning techniques for mosquito control in urban environments,,UNASSIGNED,,Mosquito-control ML review; fits neither theme
+Periyakoil2021-environmental,journal,2021,Periyakoil D,Environmental exposures in Singapore schools: An ecological study,,UNASSIGNED,,Environmental exposures in schools (public health); fits neither theme
+Quintana2021-islands,journal,2021,Quintana M,Islands of misfit buildings: Detecting uncharacteristic electricity use behavior using load shape clustering,B,B1,,
+Nazarian2021-project,journal,2021,Nazarian N,Project Coolbit: Can your watch predict heat stress and thermal comfort sensation?,A,A2,,Coolbit heat-stress wearables; could be A3
+Jayathissa2020-humans,journal,2020,Jayathissa P,Humans-as-a-Sensor for buildings — Intensive longitudinal indoor comfort models,A,A1,,
+Roth2020-syncity,journal,2020,Roth J,SynCity: Using open data to create a synthetic city of hourly building energy estimates by integrating data-driven and physics-based methods,B,B4,,
+Miller2020-ashrae,journal,2020,Miller C,The ASHRAE Great Energy Predictor III competition: Overview and results,B,B1,,
+Miller2020-building,journal,2020,Miller C,"The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition",B,B1,,
+Arjunan2020-energystar,journal,2020,Arjunan P,EnergyStar\texttt{+}\texttt{+}: Towards more accurate and explanatory building energy benchmarking,B,B1,,
+OBrien2020-introducing,journal,2020,O’Brien W,Introducing IEA EBC annex 79: Key challenges and opportunities in the field of occupant-centric building design and operation,A,A4,,
+Wang2020-bayesian,journal,2020,Wang CK,Bayesian calibration at the urban scale: a case study on a large residential heating demand application in Amsterdam,B,B4,,
+Teitelbaum2020-design,journal,2020,Teitelbaum E,Design with Comfort: Expanding the psychrometric chart with radiation and convection dimensions,A,A1,,weak fit: psychrometric chart / comfort design
+Sood2020-spacematch,journal,2020,Sood T,Spacematch: Using environmental preferences to match occupants to suitable activity-based workspaces,A,A4,,
+Miller2019-explainable,journal,2019,Miller C,What’s in the box?! Towards explainable machine learning applied to non-residential building smart meter classification,B,B1,,
+Miller2019-more,journal,2019,Miller C,More Buildings Make More Generalizable Models—Benchmarking Prediction Methods on Open Electrical Meter Data,B,B1,,
+Park2019-apples,journal,2019,Park JY,Apples or oranges? Identification of fundamental load shape profiles for benchmarking buildings using a large and diverse dataset,B,B1,,
+Miller2017-mining,journal,2017,Miller C,"Mining electrical meter data to predict principal building use, performance class, and operations strategy for hundreds of non-residential buildings",B,B1,,
+Miller2018-review,journal,2018,Miller C,A review of unsupervised statistical learning and visual analytics techniques applied to performance analysis of non-residential buildings,B,B1,,
+Miller2018-urban,journal,2018,Miller C,Urban and building multiscale co-simulation: case study implementations on two university campuses,B,B4,,
+Pantelic2018-comparing,journal,2018,Pantelic J,Comparing the indoor environmental quality of a displacement ventilation and passive chilled beam application to conventional air-conditioning in the Tropics,B,B6,A/B,Ventilation system IEQ comparison; could be A1
+Schlueter2016-realizing,journal,2016,Schlueter A,"3for2: realizing spatial, material, and energy savings through integrated design",B,B6,,
+Miller2015-automated,journal,2015,Miller C,Automated daily pattern filtering of measured building performance data,B,B1,,
+Nagy2014-balancing,journal,2014,Nagy Z,Balancing envelope and heating system parameters for zero emissions retrofit using building sensor data,B,B6,,
+Bruelisauer2013-bubblezero,journal,2013,Bruelisauer M,"BubbleZERO—Design, Construction and Operation of a Transportable Research Laboratory for Low Exergy Building System Evaluation in the Tropics",B,B6,,
+Kim2026-mapping,conference,2026,Kim C,Mapping unit floor plans to building footprints for zone-level building energy modeling,B,B4,,
+Shamovich2026-crowdsourcing,conference,2026,Shamovich M,Crowdsourcing retrofit information: Leveraging real estate listings across the German building stock,B,B4,,
+Zhang2026-scalable,conference,2026,Zhang W,Scalable adaptive AC control in real sleep environments: A pilot deployment with lightweight reinforcement learning,A,A2,,
+Fu2026-zero,conference,2026,Fu C,Zero-shot building energy forecasting using Chronos-2 foundation models,B,B1,,
+Parkinson2026-uncovering,conference,2026,Parkinson T,Towards uncovering indoor satisfaction profiles: LLM capacity for structured extraction from occupant feedback,A,A1,A/B,LLM extraction from occupant feedback; could be B5
+You2026-evaluating,conference,2026,You J,Evaluating heat exposure and vulnerability among older adults using wearable technology to support aging in place,A,A2,,
+Kashiwazaki2026-longitudinal,conference,2026,Kashiwazaki M,Longitudinal evaluation of office work performance and well-being with a focus on individual differences,A,A1,,
+Tolnai2026-advancing,conference,2026,Tolnai BA,Advancing non-intrusive load monitoring: Insights from the winning algorithms in the ADRENALIN 2024 load disaggregation competition,B,B1,,
+Tolnai2026-lessons,conference,2026,Tolnai BA,Lessons learned from the ADRENALIN load disaggregation challenge,B,B1,,
+Zhang2025-poster,conference,2025,Zhang W,Poster Abstract: Field evaluation of body thermoregulation-based dynamic bedroom air temperature control to improve sleep,A,A2,,
+Demir2025-realistic,conference,2025,Demir N,How realistic are synthetic energy data? Feature-based evaluation of generated smart meter load profiles,B,B2,,
+Alva2025-framework,conference,2025,Alva P,A framework for building material recycling potential: Whole-life carbon assessment for residential buildings at city-scale,B,B4,,
+Malakhatka2025-insights,conference,2025,Malakhatka E,Insights into personalized thermal comfort through innovative data collection: Case study from HSB Living Lab,A,A1,,
+Gottkehaskamp2025-walking,conference,2025,Gottkehaskamp BG,Walking the heat: why thermal walks matter for high resolution microclimate mapping,A,A3,,
+You2025-utci,conference,2025,You J,UTCI vs. human perception: assessing thermal comfort for the aging population,A,A3,,
+Miller2025-cool,conference,2025,Miller C,"The Cool, Quiet City machine learning competition: Overview and results",B,B1,A/B,"Cool, Quiet City predicts smartwatch heat/noise; listed under B1 competitions but content is A3"
+Miller2025-wrist,conference,2025,Miller C,Wrist to Rest: A pilot study to characterize sleep habits and bedroom environments using scalable watch-based microsurveys,A,A2,,
+Wang2025-enhancing,conference,2025,Wang D,Enhancing urban digital twin interfaces to support thermal comfort planning,A,A3,,
+Fan2025-bedroom,conference,2025,Fan X,Bedroom ventilation and air quality during sleep: Insights from a pilot field study in Singapore,A,A2,,
+Chan2025-multi,conference,2025,Chan JH,A multi-modal wearable and machine learning framework for accurate indoor-outdoor classification in urban climate studies,A,A3,,
+Ignatius2025-campus,conference,2025,Ignatius M,Campus as a Living Lab: Using the BEAM Framework and Digital Twin to Address Urban Microclimate Challenges,A,A3,,
+MosteiroRomero2024-people,conference,2024,Mosteiro-Romero M,People in Cities: Combining subjective occupant feedback with urban-scale data to support indoor and outdoor thermal comfort,A,A3,,
+Zhang2024-mind,conference,2024,Zhang Y,Mind the hazard: Modeling and interpreting comfort with personalized sensing,A,A1,,
+Ignatius2024-digital,conference,2024,Ignatius M,Digital twin and wearables unveiling pedestrian comfort dynamics and walkability in cities,A,A3,,
+MosteiroRomero2024-converging,conference,2024,Mosteiro-Romero M,"Converging Smartwatch and Urban Datasets for Sustainable City Planning: A Case Study in Seoul, South Korea",A,A3,,
+Miller2024-science,conference,2024,Miller C,"Data science skills for the built environment: Lessons learned from a massive open online Python course for construction, architecture, and engineering",B,B5,,
+Fu2023-enhancing,conference,2023,Fu C,Enhancing Classification of Energy Meters with Limited Labels using a Semi-Supervised Generative Model,B,B3,,Meter-type classification = metadata inference; could be B1
+MosteiroRomero2023-personal,conference,2023,Mosteiro-Romero M,From Personal Comfort to District Performance: Using Smartwatch and WiFi Data for Occupant-Driven Operation,A,A4,A/B,Smartwatch/WiFi data for district operation; could be B4
+Ramani2023-dynamic,conference,2023,Ramani V,A Dynamic Urban Digital Twin Integrating Longitudinal Thermal Imagery for Microclimate Studies,A,A3,,
+Miller2023-introducing,conference,2023,Miller C,"Introducing the Cool, Quiet City Competition: Predicting Smartwatch-Reported Heat and Noise with Digital Twin Metrics",B,B1,A/B,"Cool, Quiet City competition (see above)"
+Maisha2023-utilizing,conference,2023,Maisha K,Utilizing wearable technology to characterize and facilitate occupant collaborations in flexible workspaces,A,A1,,
+Jin2023-building,conference,2023,Jin X,"The Building Data Genome Directory – An open, comprehensive data sharing platform for building performance research",B,B3,,
+Rysanek2023-good,conference,2023,Rysanek A,How good is the advice from ChatGPT for building science? Comparison of four scenarios,B,B5,,
+MosteiroRomero2023-leveraging,conference,2023,Mosteiro-Romero M,Leveraging campus-scale Wi-Fi data for activity-based occupant modeling in urban energy applications,A,A4,A/B,WiFi occupant modelling for urban energy; could be B4
+Tartarini2023-cozie,conference,2023,Tartarini F,Cozie Apple: An iOS mobile and smartwatch application for environmental quality satisfaction and physiological data collection,A,A1,,
+Miller2022-smartwatch,conference,2022,Miller C,Smartwatch-based ecological momentary assessments for occupant wellness and privacy in buildings,A,A1,,
+Miller2022-smartwatch2,conference,2022,Miller C,Towards smartwatch-driven just-in-time adaptive interventions (JITAI) for building occupants,A,A2,,
+Fu2022-trimming,conference,2022,Fu C,Trimming outliers using trees: Winning solution of the Large-scale Energy Anomaly Detection (LEAD) competition,B,B2,,LEAD anomaly competition; could be B1 (competitions)
+Quintana2022-comfortlearn,conference,2022,Quintana M,ComfortLearn: Enabling agent-based occupant-centric building controls,A,A4,,
+Teo2022-dataset,conference,2022,Teo YT,Dataset: Green Mark certified buildings metadata from Singapore,B,B3,,
+Leprince2022-grey,conference,2022,Leprince J,"Grey-brick buildings, an open data set of calibrated RC models of Dutch residential building heat dynamics",B,B6,,
+Zhan2022-model,conference,2022,Zhan S,From model-centric to data-centric: A practical MPC implementation framework for buildings,B,B6,,
+Miller2022-gradient,conference,2022,Miller C,Gradient boosting machines and careful pre-processing work best: ASHRAE Great Energy Predictor III lessons learned,B,B1,,
+Naveen2022-thermal,conference,2022,Naveen Mani Kumar B,Thermal image analysis of Singapore’s housing infrastructure,A,A3,,
+MosteiroRomero2022-occupant,conference,2022,Mosteiro-Romero M,Towards occupant-driven district energy system operation: A digital twin platform for energy resilience and occupant well-being,A,A4,A/B,Occupant-driven district energy digital twin; could be B4
+Alva2022-digital,conference,2022,Alva P,Digital twin-based resilience evaluation of district-scale archetypes: A COVID-19 scenario case study using a university campus pilot,B,B4,,
+Leprince2021-fifty,conference,2021,Leprince J,Fifty shades of black: uncovering physical models from symbolic regressions for scalable building heat dynamics identification,B,B6,,
+Arjunan2021-operational,conference,2021,Arjunan P,Operational characteristics of residential air conditioners with temporally granular remote thermographic imaging,A,A3,A/B,Thermographic imaging of residential ACs; could be B1
+Quintana2021-longitudinal,conference,2021,Quintana M,Longitudinal personal thermal comfort preference data in the wild,A,A1,,
+Miller2021-internet,conference,2021,Miller C,The Internet-of-Buildings (IoB) — Digital twin convergence of wearable and IoT data with GIS/BIM,B,B3,A/B,Internet-of-Buildings: wearable+IoT+GIS/BIM convergence; could be A1
+Quintana2020-balancing,conference,2020,Quintana M,"Balancing thermal comfort datasets: We GAN, but should we?",A,A1,A/B,GAN balancing of comfort data; could be B2
+SaeZhang2020-differences,conference,2020,Sae-Zhang P,Differences in thermal comfort state transitional time among comfort preference groups,A,A1,,
+Abdelrahman2020-build,conference,2020,Abdelrahman M,Build2Vec: Building Representation in Vector Space,B,B3,A/B,Build2Vec building representation; could be A1
+Jayathissa2019-your,conference,2019,Jayathissa P,Is your clock-face cozie? A smartwatch methodology for the in-situ collection of occupant comfort data,A,A1,,
+Sood2019-learning,conference,2019,Sood T,The SDE4 Learning Trail: Crowdsourcing occupant comfort feedback at a net-zero energy building,A,A1,,
+Quintana2019-class,conference,2019,Quintana M,Towards Class-Balancing Human Comfort Datasets with GANs,A,A1,A/B,GAN class-balancing of comfort data; could be B2
+Miller2019-twenty,conference,2019,Miller C,Twenty years of building performance analysis trends: A topic modeling analysis of the Bldg-Sim email list archive,B,B5,,weak fit: topic modelling of Bldg-Sim list (community knowledge)
+Park2019-driven,conference,2019,Park JY,A Data-Driven Load Shape Profile Based Building Benchmarking: Comparing DOE Reference Buildings With A Large Metering Dataset,B,B1,,
+Miller2017-predicting,conference,2017,Miller C,Predicting success of energy savings interventions and industry type using smart meter and retrofit data from thousands of non-residential buildings,B,B1,,
+Miller2017-building,conference,2017,Miller C,"The Building Data Genome Project: An open, public data set from non-residential building electrical meters",B,B1,,
+Miller2013-automation,conference,2013,Miller C,Automation of common building energy simulation workflows using Python,B,B6,,Python automation of simulation workflows; could be B5
+Kalluri2019-cyber,conference,2019,Kalluri B,A Cyber-physical middleware platform for buildings in smart cities,B,B3,,
+Luerssen2017-energy,conference,2017,Luerssen C,Energy storage for PV-driven air-conditioning for an off-grid resort—a case study,B,B6,,
+Fonseca2017-unsupervised,conference,2017,Fonseca JA,Unsupervised load shape clustering for urban building performance assessment,B,B1,,Urban load-shape clustering; could be B4
+Rysanek2017-workflow,conference,2017,Rysanek A,A workflow for managing building information and performance data using virtual reality: an alternative to BIM for existing buildings?,B,B3,,
+Miller2015-forensically,conference,2015,Miller C,Forensically discovering simulation feedback knowledge from a campus energy information system,B,B1,,
+Rysanek2015-design,conference,2015,Rysanek AM,The design of a decentralized ventilation system for an office in Singapore: key findings for future research,B,B6,,
+Miller2015-long,conference,2015,Miller C,Long wave radiation exchange for urban scale modelling within a co-simulation environment,B,B4,,
+Miller2014-extracted,conference,2014,Miller C,BIM-extracted EnergyPlus model calibration for retrofit analysis of a historically listed building in Switzerland,B,B6,,BIM-extracted model calibration; could be B3
+Miller2014-seed,conference,2014,Miller C,"A seed dataset for a public, temporal data repository for energy informatics research on commercial building performance",B,B1,,
+Thomas2014-multiscale,conference,2014,Thomas D,Multiscale co-simulation of EnergyPlus and CitySim models derived from a building information model,B,B4,,
+Miller2013-applicability,conference,2013,Miller C,Applicability of lean production principles to performance analysis across the life cycle phases of buildings,B,B1,,weak fit: lean production principles for performance analysis
+Miller2010-development,conference,2010,Miller C,Development of a dual duct air terminal unit in EnergyPlus to model centralized dedicated outdoor air systems (DOAS) in cooling mode,B,B6,,
+Miller2010-modeling,conference,2010,Miller C,"Modeling of the single coil, twin fan air-conditioning system in EnergyPlus",B,B6,,
+Miller2026-cooling,preprint,2026,Miller C,Cooling cravers to the carefree: Behavioral archetypes of thermal preference from city-scale longitudinal smartwatch micro-surveys,A,A1,,
+Miller2026-cozie,preprint,2026,Miller C,Cozie Singapore: Scalable crowdsourced smartwatch micro-surveys to capture longitudinal in-situ urban heat and noise perception,A,A3,,Cozie Singapore (urban heat/noise perception); could be A1
+Gunay2023-design,chapter,2023,Gunay B,Design of sequences of operation for occupant-centric controls,A,A4,,
+Miller2026-editorial,editorial,2026,Miller C,Editorial: Message from General and Technical Program Chairs,,EDITORIAL,,
+Ardakanian2026-editorial,editorial,2026,Ardakanian O,Editorial: Message from General Chairs,,EDITORIAL,,
+Nagy2023-editorial,editorial,2023,Nagy Z,Editorial: Message from General and Technical Program Chairs,,EDITORIAL,,
+Salamone2022-editorial,editorial,2022,Salamone F,Editorial: Innovative Human-Centric Investigations and Technologies for Human Wellbeing and Health in the Built Environment,A,A1,,

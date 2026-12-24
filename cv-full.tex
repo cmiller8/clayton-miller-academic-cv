@@ -1,0 +1,12 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   Curriculum Vitae -- Clayton C. Miller -- full version
+%   Content lives in pubs.bib, data/events.csv and sections/*.tex (shared).
+%   Build: pdflatex cv-full && biber cv-full && pdflatex cv-full && pdflatex cv-full
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[10pt,a4paper]{article}
+\newif\iffullcv \newif\iflongcv \newif\ifshortcv
+\fullcvtrue
+\input{sections/preamble}
+\begin{document}
+\input{sections/body}
+\end{document}
