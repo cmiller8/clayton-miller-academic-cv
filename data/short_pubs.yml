@@ -1,0 +1,7 @@
+# Manual overrides for the ranked publication lists (scripts/rank_pubs.py).
+# Use pubs.bib keys.
+#   pinned:   always included, in the order given, before score-ranked papers
+#             (each pinned paper appears in its own subtheme; counts toward top 10 / top 5)
+#   excluded: never shown in the polished lists (still in cv-full)
+pinned: []
+excluded: []

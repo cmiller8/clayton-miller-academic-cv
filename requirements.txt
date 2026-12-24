@@ -1,0 +1,6 @@
+# Python tools for the CV build scripts (not needed for Overleaf; outputs are committed)
+pyyaml>=6
+pymupdf>=1.23      # scripts/check_counts.py (PDF text extraction)
+pandas>=2
+geopandas>=0.14    # scripts/make_map.py (world basemap)
+matplotlib>=3.8

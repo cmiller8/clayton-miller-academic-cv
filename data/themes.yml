@@ -1,0 +1,41 @@
+# Theme and subtheme names + one-sentence descriptions used in the polished CVs.
+# Each paper in pubs.bib carries `keywords = {<theme>, <subtheme>}`, e.g. {A, A2}.
+# Papers with `keywords = {unassigned}` (or no theme) are not shown in the themed lists.
+themes:
+  A:
+    name: "Human--Building Interaction: Wearable- and Crowdsourcing-Based Characterization of the Built Environment"
+    subthemes:
+      A1:
+        name: "Occupant sensing and personal comfort models"
+        description: "Smartwatch micro-surveys, ecological momentary assessment and wearable sensing that capture occupant comfort in the field and feed personal and cohort comfort models."
+      A2:
+        name: "Heat exposure, sleep and cooling interventions"
+        description: "Field studies and just-in-time adaptive interventions on heat exposure, sleep and bedroom environments, and the cooling strategies that respond to them."
+      A3:
+        name: "Urban heat, outdoor comfort and human-centric urban digital twins"
+        description: "Longitudinal thermal imaging, wearables and crowdsourced feedback combined in urban digital twins to characterize urban heat and outdoor comfort."
+      A4:
+        name: "Occupant-centric building design, control and operation"
+        description: "Occupant-centric control, design and operation of buildings and campuses, including the IEA EBC Annex 79 collaboration."
+  B:
+    name: "Building and Urban Energy Data Science and Interoperability"
+    subthemes:
+      B1:
+        name: "Energy prediction, benchmarking and machine-learning competitions"
+        description: "Machine learning for building energy prediction and benchmarking, including large open competitions such as the ASHRAE Great Energy Predictor III."
+      B2:
+        name: "Energy data quality, imputation and synthetic data"
+        description: "Methods that detect anomalies, fill gaps and generate synthetic data for building energy time series."
+      B3:
+        name: "Open data, metadata, semantics and interoperability"
+        description: "Open datasets, metadata, semantic models and digital-twin frameworks that make building data interoperable and reusable."
+      B4:
+        name: "Urban energy and carbon modeling"
+        description: "District- and city-scale energy and carbon modeling, from co-simulation to urban energy digital twins."
+      B5:
+        name: "Data science skills and education for the built environment"
+        description: "Teaching data science to built-environment professionals and evaluating new tools such as large language models."
+      B6:
+        name: "Building energy systems, simulation and control"
+        description: "Building energy systems, simulation and control, from HVAC modeling in EnergyPlus to grey-box models and predictive control."
+google_scholar_url: "https://scholar.google.com/citations?user=akL857IAAAAJ"

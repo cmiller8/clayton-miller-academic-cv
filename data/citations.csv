@@ -1,0 +1,163 @@
+doi,title,year,cited_by_count,fetch_date,key,source,source_year
+10.1016/j.buildenv.2026.115100,Field evaluation of dynamic bedroom air-temperature control for sleep in real homes: implementation fidelity and exploratory sleep outcomes,2026,0,2026-12-24,Zhang2026-field,openalex,2026
+10.1016/j.resconrec.2026.108954,Potential recyclable materials in buildings: A framework for greenhouse gas emissions assessment of residential buildings in Singapore,2026,3,2026-12-24,Alva2026-potential,openalex,2026
+10.1016/j.enbuild.2026.117674,Optimizing heat pump and electric vehicle flexibility through predictive home energy management systems within urban energy digital twins,2026,3,2026-12-24,Bayer2026-optimizing,openalex,2026
+10.1016/j.buildenv.2026.114737,Ten questions concerning low-cost indoor air quality sensors: Perspectives from research and practice,2026,5,2026-12-24,Parkinson2026-questions,openalex,2026
+10.1016/j.enbuild.2025.116733,An ex-post analysis framework for assessing the effectiveness and driving factors of green building certification adoption: A case study of Singapore,2026,1,2026-12-24,Gu2026-post,openalex,2025
+10.1016/j.buildenv.2025.113748,Walking through green and grey: Exploring sequential exposure and multisensory environmental effects on psychological restoration,2026,29,2026-12-24,Cheng2026-walking,openalex,2025
+10.1016/j.cities.2025.106443,Multidimensional analysis of human outdoor comfort: Integrating just-in-time adaptive interventions (JITAIs) in urban digital twins,2026,17,2026-12-24,Lei2026-multidimensional,openalex,2025
+10.1016/j.enbuild.2025.116359,Cross-domain disaggregation of electricity for heating in all-electric school buildings – learning from school buildings with district heating,2025,11,2026-12-24,Lien2025-cross,openalex,2025
+10.1016/j.enbuild.2025.116368,BIM-to-BRICK: Using graph modeling for IoT/BMS and spatial semantic data interoperability within digital data models of buildings,2025,41,2026-12-24,Vittori2025-brick,openalex,2025
+10.1016/j.enbuild.2025.116070,"Enhancing urban energy modeling: A case study of data acquisition, enrichment, and evaluation in Berlin",2025,9,2026-12-24,Rehmann2025-enhancing,openalex,2025
+10.1016/j.buildenv.2025.113388,Make yourself comfortable: Nudging urban heat and noise mitigation with smartwatch-based Just-in-time Adaptive Interventions (JITAI),2025,20,2026-12-24,Miller2025-make,openalex,2025
+10.1038/s41893-025-01615-8,Revealing building operating carbon dynamics for multiple cities,2025,46,2026-12-24,Yap2025-revealing,openalex,2025
+10.1016/j.ijhcs.2025.103510,Sensors and sensibilities: Exploring interactions for habitat comfort with an environmental-physiological sensing eyewear in the wild,2025,8,2026-12-24,Zhong2025-sensors,openalex,2025
+10.1016/j.buildenv.2025.112748,"What is a Digital Twin anyway? Deriving the definition for the built environment from over 15,000 scientific publications",2025,171,2026-12-24,Abdelrahman2025-digital,openalex,2025
+10.1016/j.enbuild.2024.115247,Recommender systems and reinforcement learning for human-building interaction and context aware support: A text mining-driven review of scientific literature,2025,12,2026-12-24,Zhang2025-recommender,openalex,2024
+10.1016/j.buildenv.2025.112526,Gamification for air quality education: A systematic literature review,2025,29,2026-12-24,Daemei2025-gamification,openalex,2025
+10.1038/s41597-024-04279-9,A dataset exploring urban comfort through novel wearables and environmental surveys,2024,9,2026-12-24,Chwalek2024-dataset,openalex,2024
+10.1016/j.apenergy.2024.123970,Gaussian-based plug load profile prediction in non-residential buildings archetype,2024,7,2026-12-24,Dabirian2024-gaussian,openalex,2024
+10.1016/j.enbuild.2024.114681,Mitigating operational greenhouse gas emissions in ageing residential buildings using an Urban Digital Twin dashboard,2024,41,2026-12-24,Alva2024-mitigating,openalex,2024
+10.1016/j.enbuild.2024.114216,Creating synthetic energy meter data using conditional diffusion and building metadata,2024,56,2026-12-24,Fu2024-creating,openalex,2024
+10.1016/j.buildenv.2024.111479,A data-driven agent-based model of occupants’ thermal comfort behaviors for the planning of district-scale flexible work arrangements,2024,28,2026-12-24,MosteiroRomero2024-driven,openalex,2024
+10.1016/j.enbuild.2024.114071,Opening the Black Box: Towards inherently interpretable energy data imputation models using building physics insight,2024,28,2026-12-24,Liguori2024-opening,openalex,2024
+10.1016/j.apenergy.2024.122741,Interpretable domain-informed and domain-agnostic features for supervised and unsupervised learning on building energy demand data,2024,22,2026-12-24,Canaydin2024-interpretable,openalex,2024
+10.1016/j.enbuild.2024.113973,InfraRed Investigation in Singapore (IRIS) Observatory: Urban heat island contributors and mitigators analysis using neighborhood-scale thermal imaging,2024,21,2026-12-24,Martin2024-infrared,openalex,2024
+10.1016/j.buildenv.2023.111112,Semantic segmentation of longitudinal thermal images for identification of hot and cool spots in urban areas,2024,20,2026-12-24,Ramani2024-semantic,openalex,2023
+10.1016/j.buildenv.2023.111043,Experimental evaluation of thermal adaptation and transient thermal comfort in a tropical mixed-mode ventilation context,2024,34,2026-12-24,Lei2024-experimental,openalex,2023
+10.3390/buildings14010288,International comparison of weather and emission predictive building control,2024,7,2026-12-24,Hepf2024-international,openalex,2024
+10.1016/j.applthermaleng.2023.121545,Filling time-series gaps using image techniques: Multidimensional context autoencoder approach for building energy data imputation,2024,62,2026-12-24,Fu2024-filling,openalex,2023
+10.1038/s41597-023-02749-0,District-scale surface temperatures generated from high-resolution longitudinal thermal infrared images,2023,16,2026-12-24,Lin2023-district,openalex,2023
+10.1016/j.enbuild.2023.113649,A repository of occupant-centric control case studies: Survey development and database overview,2023,20,2026-12-24,Lorenz2023-repository,openalex,2023
+10.1016/j.buildenv.2023.110518,Ten questions concerning occupant-centric control and operations,2023,118,2026-12-24,Nagy2023-questions,openalex,2023
+10.1016/j.buildenv.2023.110407,Ten questions concerning data-driven modelling and forecasting of operational energy demand at building and urban scale,2023,90,2026-12-24,Kazmi2023-questions,openalex,2023
+10.1016/j.buildenv.2023.110342,Experimental assessment of thermal and acoustics interactions on occupant comfort in mixed-mode buildings,2023,33,2026-12-24,Peng2023-experimental,openalex,2023
+10.1016/j.scs.2023.104480,Towards Human-centric Digital Twins: Leveraging Computer Vision and Graph Models to Predict Outdoor Comfort,2023,109,2026-12-24,Liu2023-human,openalex,2023
+10.1016/j.buildenv.2023.110318,Elastic buildings: Calibrated district-scale simulation of occupant-flexible campus operation for hybrid work optimization,2023,26,2026-12-24,MosteiroRomero2023-elastic,openalex,2023
+10.1016/j.enbuild.2023.112997,Longitudinal thermal imaging for scalable non-residential HVAC and occupant behaviour characterization,2023,16,2026-12-24,Ramani2023-longitudinal,openalex,2023
+10.1016/j.enbuild.2023.112911,A review and reflection on open datasets of city-level building energy use and their applications,2023,86,2026-12-24,Jin2023-review,openalex,2023
+10.1016/j.buildenv.2023.110148,A hybrid active learning framework for personal thermal comfort models,2023,58,2026-12-24,Tekler2023-hybrid,openalex,2023
+10.3390/buildings13030797,Highway to the Comfort Zone: History of the Psychrometric Chart,2023,18,2026-12-24,Teitelbaum2023-highway,openalex,2023
+10.1016/j.buildenv.2022.109685,Cohort comfort models — Using occupant’s similarity to predict personal thermal preference with less data,2023,73,2026-12-24,Quintana2023-cohort,openalex,2022
+10.1111/ina.13160,Personal comfort models based on a 6-month experiment using environmental parameters and data from wearables,2022,93,2026-12-24,Tartarini2022-personal,openalex,2022
+10.1016/j.buildenv.2022.109719,Quality criteria for multi-domain studies in the indoor environment: Critical review towards research guidelines and recommendations,2022,146,2026-12-24,Chinazzo2022-quality,openalex,2022
+10.3389/fbuil.2022.971523,Transformational IoT sensing for air pollution and thermal exposures,2022,47,2026-12-24,Pantelic2022-transformational,openalex,2022
+10.1016/j.rser.2022.112540,Infrared thermography in the built environment: A multi-scale review,2022,134,2026-12-24,Martin2022-infrared,openalex,2022
+10.1016/j.enbuild.2022.112096,ALDI++: Automatic and parameter-less discord and outlier detection for building energy load profiles,2022,16,2026-12-24,Quintana2022-aldi,openalex,2022
+10.3390/buildings12050579,Low-cost thermohygrometers to assess thermal comfort in the built environment: A laboratory evaluation of their measurement performance,2022,30,2026-12-24,Salamone2022-cost,openalex,2022
+10.1016/j.enbuild.2022.112095,Fifty shades of grey: Automated stochastic model identification of building heat dynamics,2022,60,2026-12-24,Leprince2022-fifty,openalex,2022
+10.1016/j.buildenv.2022.109090,Targeting occupant feedback using digital twins: Adaptive spatial–temporal thermal preference sampling to optimize personal comfort models,2022,64,2026-12-24,Abdelrahman2022-targeting,openalex,2022
+10.1016/j.enbuild.2022.112020,"Energy balances, thermal performance, and heat stress: Disentangling occupant behaviour and weather influences in a Dutch net-zero energy neighborhood",2022,40,2026-12-24,Kazmi2022-energy,openalex,2022
+10.1080/23744731.2022.2067466,Limitations of machine learning for building energy prediction: ASHRAE Great Energy Predictor III Kaggle competition error analysis,2022,60,2026-12-24,Miller2022-limitations,openalex,2022
+10.1016/j.apenergy.2021.118343,Using Google Trends as a proxy for occupant behavior to predict building energy consumption,2022,48,2026-12-24,Fu2022-google,openalex,2022
+10.1016/j.buildenv.2021.108532,Personal thermal comfort models using digital twins: Preference prediction with BIM-extracted spatial–temporal proximity data from Build2Vec,2022,139,2026-12-24,Abdelrahman2022-personal,openalex,2021
+10.1016/j.enbuild.2022.111869,BEEM: Data-driven building energy bEnchMarking for Singapore,2022,65,2026-12-24,Arjunan2022-beem,openalex,2022
+10.1016/j.enbuild.2021.111195,"Data mining cubes for buildings, a generic framework for multidimensional analytics of building performance data",2021,33,2026-12-24,Leprince2021-mining,openalex,2021
+,Using Occupant-Centric Control for Commercial HVAC Systems,2021,21,2026-12-24,Gunay2021-occupant,openalex-title:,2021
+10.3390/en14051481,"Uncertainty Matters: Bayesian probabilistic forecasting for residential smart meter prediction, segmentation, and behavioral measurement and verification",2021,27,2026-12-24,Roth2021-uncertainty,openalex,2021
+10.1016/j.enbuild.2021.110885,Data science for building energy efficiency: A comprehensive text-mining driven review of scientific literature,2021,65,2026-12-24,Abdelrahman2021-science,openalex,2021
+10.1016/j.ecoinf.2021.101241,Review of machine learning techniques for mosquito control in urban environments,2021,115,2026-12-24,Joshi2021-review,openalex,2021
+10.3390/ijerph18041843,Environmental exposures in Singapore schools: An ecological study,2021,14,2026-12-24,Periyakoil2021-environmental,openalex,2021
+10.1007/s12273-020-0626-1,Islands of misfit buildings: Detecting uncharacteristic electricity use behavior using load shape clustering,2021,30,2026-12-24,Quintana2021-islands,openalex,2020
+10.1088/1748-9326/abd130,Project Coolbit: Can your watch predict heat stress and thermal comfort sensation?,2021,109,2026-12-24,Nazarian2021-project,openalex,2021
+10.3390/buildings10100174,Humans-as-a-Sensor for buildings — Intensive longitudinal indoor comfort models,2020,171,2026-12-24,Jayathissa2020-humans,openalex,2020
+10.1016/j.apenergy.2020.115981,SynCity: Using open data to create a synthetic city of hourly building energy estimates by integrating data-driven and physics-based methods,2020,122,2026-12-24,Roth2020-syncity,openalex,2020
+10.1080/23744731.2020.1795514,The ASHRAE Great Energy Predictor III competition: Overview and results,2020,179,2026-12-24,Miller2020-ashrae,openalex,2020
+10.1038/s41597-020-00712-x,"The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition",2020,391,2026-12-24,Miller2020-building,openalex,2020
+10.1016/j.apenergy.2020.115413,EnergyStar++: Towards more accurate and explanatory building energy benchmarking,2020,205,2026-12-24,Arjunan2020-energystar,openalex,2020
+10.1016/j.buildenv.2020.106738,Introducing IEA EBC annex 79: Key challenges and opportunities in the field of occupant-centric building design and operation,2020,447,2026-12-24,OBrien2020-introducing,openalex,2020
+10.1080/19401493.2020.1729862,Bayesian calibration at the urban scale: a case study on a large residential heating demand application in Amsterdam,2020,76,2026-12-24,Wang2020-bayesian,openalex,2020
+10.1016/j.enbuild.2019.109591,Design with Comfort: Expanding the psychrometric chart with radiation and convection dimensions,2020,40,2026-12-24,Teitelbaum2020-design,openalex,2019
+10.3389/fbuil.2020.00113,Spacematch: Using environmental preferences to match occupants to suitable activity-based workspaces,2020,66,2026-12-24,Sood2020-spacematch,openalex,2020
+10.1016/j.enbuild.2019.07.019,What’s in the box?! Towards explainable machine learning applied to non-residential building smart meter classification,2019,58,2026-12-24,Miller2019-explainable,openalex,2019
+10.3390/make1030056,More Buildings Make More Generalizable Models—Benchmarking Prediction Methods on Open Electrical Meter Data,2019,52,2026-12-24,Miller2019-more,openalex,2019
+10.1016/j.apenergy.2018.12.025,Apples or oranges? Identification of fundamental load shape profiles for benchmarking buildings using a large and diverse dataset,2019,103,2026-12-24,Park2019-apples,openalex,2019
+10.1016/j.enbuild.2017.09.056,"Mining electrical meter data to predict principal building use, performance class, and operations strategy for hundreds of non-residential buildings",2017,69,2026-12-24,Miller2017-mining,openalex,2017
+10.1016/j.rser.2017.05.124,A review of unsupervised statistical learning and visual analytics techniques applied to performance analysis of non-residential buildings,2018,178,2026-12-24,Miller2018-review,openalex,2017
+10.1080/19401493.2017.1354070,Urban and building multiscale co-simulation: case study implementations on two university campuses,2018,80,2026-12-24,Miller2018-urban,openalex,2017
+10.1016/j.buildenv.2017.11.026,Comparing the indoor environmental quality of a displacement ventilation and passive chilled beam application to conventional air-conditioning in the Tropics,2018,36,2026-12-24,Pantelic2018-comparing,openalex,2017
+,"3for2: realizing spatial, material, and energy savings through integrated design",2016,32,2026-12-24,Schlueter2016-realizing,openalex-title:,2016
+10.1016/j.autcon.2014.09.004,Automated daily pattern filtering of measured building performance data,2015,191,2026-12-24,Miller2015-automated,openalex,2014
+10.1016/j.apenergy.2014.06.024,Balancing envelope and heating system parameters for zero emissions retrofit using building sensor data,2014,75,2026-12-24,Nagy2014-balancing,openalex,2014
+10.3390/en6094551,"BubbleZERO—Design, Construction and Operation of a Transportable Research Laboratory for Low Exergy Building System Evaluation in the Tropics",2013,29,2026-12-24,Bruelisauer2013-bubblezero,openalex,2013
+10.26868/30805880.2026.246,Mapping unit floor plans to building footprints for zone-level building energy modeling,2026,0,2026-12-24,Kim2026-mapping,openalex,2026
+10.26868/30805880.2026.253,Crowdsourcing retrofit information: Leveraging real estate listings across the German building stock,2026,0,2026-12-24,Shamovich2026-crowdsourcing,openalex,2026
+10.1145/3765611.3813761,Scalable adaptive AC control in real sleep environments: A pilot deployment with lightweight reinforcement learning,2026,0,2026-12-24,Zhang2026-scalable,openalex,2026
+10.1145/3765611.3815488,Zero-shot building energy forecasting using Chronos-2 foundation models,2026,0,2026-12-24,Fu2026-zero,openalex,2026
+10.1145/3765611.3815502,Towards uncovering indoor satisfaction profiles: LLM capacity for structured extraction from occupant feedback,2026,0,2026-12-24,Parkinson2026-uncovering,openalex,2026
+10.1088/1755-1315/1582/1/012052,Evaluating heat exposure and vulnerability among older adults using wearable technology to support aging in place,2026,0,2026-12-24,You2026-evaluating,openalex,2026
+10.1007/978-3-032-06810-1_1,Longitudinal evaluation of office work performance and well-being with a focus on individual differences,2026,0,2026-12-24,Kashiwazaki2026-longitudinal,openalex,2026
+10.1007/978-3-032-03098-6_22,Advancing non-intrusive load monitoring: Insights from the winning algorithms in the ADRENALIN 2024 load disaggregation competition,2026,7,2026-12-24,Tolnai2026-advancing,openalex,2025
+10.1007/978-3-032-03098-6_24,Lessons learned from the ADRENALIN load disaggregation challenge,2026,2,2026-12-24,Tolnai2026-lessons,openalex,2025
+10.1145/3736425.3772103,Poster Abstract: Field evaluation of body thermoregulation-based dynamic bedroom air temperature control to improve sleep,2025,1,2026-12-24,Zhang2025-poster,openalex,2025
+10.1145/3736425.3772358,How realistic are synthetic energy data? Feature-based evaluation of generated smart meter load profiles,2025,0,2026-12-24,Demir2025-realistic,openalex,2025
+10.1088/1742-6596/3140/13/132008,A framework for building material recycling potential: Whole-life carbon assessment for residential buildings at city-scale,2025,1,2026-12-24,Alva2025-framework,openalex,2025
+10.1088/1742-6596/3140/7/072016,Insights into personalized thermal comfort through innovative data collection: Case study from HSB Living Lab,2025,1,2026-12-24,Malakhatka2025-insights,openalex,2025
+10.1088/1742-6596/3140/8/082001,Walking the heat: why thermal walks matter for high resolution microclimate mapping,2025,0,2026-12-24,Gottkehaskamp2025-walking,openalex,2025
+10.1088/1742-6596/3140/19/082007,UTCI vs. human perception: assessing thermal comfort for the aging population,2025,2,2026-12-24,You2025-utci,openalex,2025
+10.1088/1742-6596/3140/11/112017,"The Cool, Quiet City machine learning competition: Overview and results",2025,3,2026-12-24,Miller2025-cool,openalex,2025
+10.1088/1742-6596/3140/7/072005,Wrist to Rest: A pilot study to characterize sleep habits and bedroom environments using scalable watch-based microsurveys,2025,6,2026-12-24,Miller2025-wrist,openalex,2025
+10.1088/1742-6596/3140/20/082017,Enhancing urban digital twin interfaces to support thermal comfort planning,2025,2,2026-12-24,Wang2025-enhancing,openalex,2025
+,Bedroom ventilation and air quality during sleep: Insights from a pilot field study in Singapore,2025,,2026-12-24,Fan2025-bedroom,not found,
+10.1088/1755-1315/1554/1/012060,A multi-modal wearable and machine learning framework for accurate indoor-outdoor classification in urban climate studies,2025,1,2026-12-24,Chan2025-multi,openalex,2025
+,Campus as a Living Lab: Using the BEAM Framework and Digital Twin to Address Urban Microclimate Challenges,2025,1,2026-12-24,Ignatius2025-campus,openalex-title:10.5194/icuc12-867,2025
+,People in Cities: Combining subjective occupant feedback with urban-scale data to support indoor and outdoor thermal comfort,2024,0,2026-12-24,MosteiroRomero2024-people,openalex-title:,2024
+10.1145/3671127.3698188,Mind the hazard: Modeling and interpreting comfort with personalized sensing,2024,0,2026-12-24,Zhang2024-mind,openalex,2024
+10.5194/isprs-annals-x-4-w5-2024-195-2024,Digital twin and wearables unveiling pedestrian comfort dynamics and walkability in cities,2024,22,2026-12-24,Ignatius2024-digital,openalex,2024
+10.1051/e3sconf/202456203004,"Converging Smartwatch and Urban Datasets for Sustainable City Planning: A Case Study in Seoul, South Korea",2024,4,2026-12-24,MosteiroRomero2024-converging,openalex,2024
+10.1051/e3sconf/202456206001,"Data science skills for the built environment: Lessons learned from a massive open online Python course for construction, architecture, and engineering",2024,0,2026-12-24,Miller2024-science,openalex,2024
+10.1145/3600100.3626633,Enhancing Classification of Energy Meters with Limited Labels using a Semi-Supervised Generative Model,2023,1,2026-12-24,Fu2023-enhancing,openalex,2023
+10.1145/3600100.3626259,From Personal Comfort to District Performance: Using Smartwatch and WiFi Data for Occupant-Driven Operation,2023,4,2026-12-24,MosteiroRomero2023-personal,openalex,2023
+10.1145/3600100.3626345,A Dynamic Urban Digital Twin Integrating Longitudinal Thermal Imagery for Microclimate Studies,2023,25,2026-12-24,Ramani2023-dynamic,openalex,2023
+10.1145/3600100.3626269,"Introducing the Cool, Quiet City Competition: Predicting Smartwatch-Reported Heat and Noise with Digital Twin Metrics",2023,16,2026-12-24,Miller2023-introducing,openalex,2023
+10.1088/1742-6596/2600/14/142009,Utilizing wearable technology to characterize and facilitate occupant collaborations in flexible workspaces,2023,10,2026-12-24,Maisha2023-utilizing,openalex,2023
+10.1088/1742-6596/2600/3/032003,"The Building Data Genome Directory – An open, comprehensive data sharing platform for building performance research",2023,7,2026-12-24,Jin2023-building,openalex,2023
+10.1088/1742-6596/2600/8/082006,How good is the advice from ChatGPT for building science? Comparison of four scenarios,2023,10,2026-12-24,Rysanek2023-good,openalex,2023
+10.1088/1742-6596/2600/13/132008,Leveraging campus-scale Wi-Fi data for activity-based occupant modeling in urban energy applications,2023,6,2026-12-24,MosteiroRomero2023-leveraging,openalex,2023
+10.1088/1742-6596/2600/14/142003,Cozie Apple: An iOS mobile and smartwatch application for environmental quality satisfaction and physiological data collection,2023,51,2026-12-24,Tartarini2023-cozie,openalex,2023
+,Smartwatch-based ecological momentary assessments for occupant wellness and privacy in buildings,2022,7,2026-12-24,Miller2022-smartwatch,openalex-title:10.48550/arxiv.2208.06080,2022
+10.1145/3563357.3566135,Towards smartwatch-driven just-in-time adaptive interventions (JITAI) for building occupants,2022,20,2026-12-24,Miller2022-smartwatch2,openalex,2022
+10.1145/3563357.3566147,Trimming outliers using trees: Winning solution of the Large-scale Energy Anomaly Detection (LEAD) competition,2022,18,2026-12-24,Fu2022-trimming,openalex,2022
+10.1145/3563357.3566167,ComfortLearn: Enabling agent-based occupant-centric building controls,2022,11,2026-12-24,Quintana2022-comfortlearn,openalex,2022
+10.1145/3560905.3567771,Dataset: Green Mark certified buildings metadata from Singapore,2022,0,2026-12-24,Teo2022-dataset,openalex,2022
+10.1145/3560905.3567760,"Grey-brick buildings, an open data set of calibrated RC models of Dutch residential building heat dynamics",2022,5,2026-12-24,Leprince2022-grey,openalex,2022
+10.1145/3563357.3564077,From model-centric to data-centric: A practical MPC implementation framework for buildings,2022,9,2026-12-24,Zhan2022-model,openalex,2022
+,Gradient boosting machines and careful pre-processing work best: ASHRAE Great Energy Predictor III lessons learned,2022,20,2026-12-24,Miller2022-gradient,openalex-title:10.48550/arxiv.2202.02898,2022
+10.1007/978-981-16-9869-9_13,Thermal image analysis of Singapore’s housing infrastructure,2022,1,2026-12-24,Naveen2022-thermal,openalex,2022
+,Towards occupant-driven district energy system operation: A digital twin platform for energy resilience and occupant well-being,2022,0,2026-12-24,MosteiroRomero2022-occupant,openalex-title:,2022
+,Digital twin-based resilience evaluation of district-scale archetypes: A COVID-19 scenario case study using a university campus pilot,2022,0,2026-12-24,Alva2022-digital,openalex-title:,2022
+10.1145/3486611.3491120,Fifty shades of black: uncovering physical models from symbolic regressions for scalable building heat dynamics identification,2021,9,2026-12-24,Leprince2021-fifty,openalex,2021
+10.1145/3486611.3486659,Operational characteristics of residential air conditioners with temporally granular remote thermographic imaging,2021,6,2026-12-24,Arjunan2021-operational,openalex,2021
+10.1145/3485730.3493693,Longitudinal personal thermal comfort preference data in the wild,2021,16,2026-12-24,Quintana2021-longitudinal,openalex,2021
+10.1088/1742-6596/2042/1/012041,The Internet-of-Buildings (IoB) — Digital twin convergence of wearable and IoT data with GIS/BIM,2021,53,2026-12-24,Miller2021-internet,openalex,2021
+10.1145/3408308.3427612,"Balancing thermal comfort datasets: We GAN, but should we?",2020,38,2026-12-24,Quintana2020-balancing,openalex,2020
+,Differences in thermal comfort state transitional time among comfort preference groups,2020,,2026-12-24,SaeZhang2020-differences,not found,
+,Build2Vec: Building Representation in Vector Space,2020,19,2026-12-24,Abdelrahman2020-build,openalex-title:10.48550/arxiv.2007.00740,2020
+10.1088/1742-6596/1343/1/012145,Is your clock-face cozie? A smartwatch methodology for the in-situ collection of occupant comfort data,2019,88,2026-12-24,Jayathissa2019-your,openalex,2019
+10.1088/1742-6596/1343/1/012141,The SDE4 Learning Trail: Crowdsourcing occupant comfort feedback at a net-zero energy building,2019,22,2026-12-24,Sood2019-learning,openalex,2019
+10.1145/3360322.3361016,Towards Class-Balancing Human Comfort Datasets with GANs,2019,17,2026-12-24,Quintana2019-class,openalex,2019
+10.26868/25222708.2019.211087,Twenty years of building performance analysis trends: A topic modeling analysis of the Bldg-Sim email list archive,2019,3,2026-12-24,Miller2019-twenty,openalex,2020
+10.26868/25222708.2019.211074,A Data-Driven Load Shape Profile Based Building Benchmarking: Comparing DOE Reference Buildings With A Large Metering Dataset,2019,2,2026-12-24,Park2019-driven,openalex,2020
+10.1145/3137133.3137160,Predicting success of energy savings interventions and industry type using smart meter and retrofit data from thousands of non-residential buildings,2017,10,2026-12-24,Miller2017-predicting,openalex,2017
+10.1016/j.egypro.2017.07.400,"The Building Data Genome Project: An open, public data set from non-residential building electrical meters",2017,198,2026-12-24,Miller2017-building,openalex,2017
+10.13140/RG.2.1.1999.4087,Automation of common building energy simulation workflows using Python,2013,1,2026-12-24,Miller2013-automation,openalex,2013
+10.1007/978-3-030-00220-6_77,A Cyber-physical middleware platform for buildings in smart cities,2019,7,2026-12-24,Kalluri2019-cyber,openalex,2018
+10.18086/swc.2017.28.14,Energy storage for PV-driven air-conditioning for an off-grid resort—a case study,2017,6,2026-12-24,Luerssen2017-energy,openalex,2017
+10.1016/j.egypro.2017.07.350,Unsupervised load shape clustering for urban building performance assessment,2017,15,2026-12-24,Fonseca2017-unsupervised,openalex,2017
+10.26868/25222708.2017.817,A workflow for managing building information and performance data using virtual reality: an alternative to BIM for existing buildings?,2017,6,2026-12-24,Rysanek2017-workflow,openalex,2017
+10.5555/2873021.2873040,Forensically discovering simulation feedback knowledge from a campus energy information system,2015,,2026-12-24,Miller2015-forensically,not found,
+10.5075/epfl-cisbat2015-77-82,The design of a decentralized ventilation system for an office in Singapore: key findings for future research,2015,7,2026-12-24,Rysanek2015-design,openalex,2015
+10.5075/epfl-cisbat2015-871-876,Long wave radiation exchange for urban scale modelling within a co-simulation environment,2015,14,2026-12-24,Miller2015-long,openalex,2015
+,BIM-extracted EnergyPlus model calibration for retrofit analysis of a historically listed building in Switzerland,2014,36,2026-12-24,Miller2014-extracted,openalex-title:10.26868/25746308.2014.42,2014
+10.13140/RG.2.1.4620.8485,"A seed dataset for a public, temporal data repository for energy informatics research on commercial building performance",2014,14,2026-12-24,Miller2014-seed,openalex,2014
+10.13140/2.1.4639.1040,Multiscale co-simulation of EnergyPlus and CitySim models derived from a building information model,2014,32,2026-12-24,Thomas2014-multiscale,openalex,2014
+10.13140/RG.2.1.3572.2729,Applicability of lean production principles to performance analysis across the life cycle phases of buildings,2013,7,2026-12-24,Miller2013-applicability,openalex,2013
+10.13140/RG.2.1.3965.4884,Development of a dual duct air terminal unit in EnergyPlus to model centralized dedicated outdoor air systems (DOAS) in cooling mode,2010,1,2026-12-24,Miller2010-development,openalex,2010
+,"Modeling of the single coil, twin fan air-conditioning system in EnergyPlus",2010,1,2026-12-24,Miller2010-modeling,openalex-title:10.26868/30680611.2010.ts04b-03-miller,2010
+10.2139/ssrn.7457562,Cooling cravers to the carefree: Behavioral archetypes of thermal preference from city-scale longitudinal smartwatch micro-surveys,2026,0,2026-12-24,Miller2026-cooling,openalex,2026
+10.2139/ssrn.7407399,Cozie Singapore: Scalable crowdsourced smartwatch micro-surveys to capture longitudinal in-situ urban heat and noise perception,2026,0,2026-12-24,Miller2026-cozie,openalex,2026
+,Design of sequences of operation for occupant-centric controls,2023,7,2026-12-24,Gunay2023-design,openalex-title:10.1201/9781003176985-10,2023
+10.1145/3744256,Editorial: Message from General and Technical Program Chairs,2026,0,2026-12-24,Miller2026-editorial,openalex,2026
+10.1145/3765611,Editorial: Message from General Chairs,2026,0,2026-12-24,Ardakanian2026-editorial,openalex,2026
+10.1145/3600100,Editorial: Message from General and Technical Program Chairs,2023,0,2026-12-24,Nagy2023-editorial,openalex,2023
+10.3389/fbuil.2022.918643,Editorial: Innovative Human-Centric Investigations and Technologies for Human Wellbeing and Health in the Built Environment,2022,0,2026-12-24,Salamone2022-editorial,openalex,2022
