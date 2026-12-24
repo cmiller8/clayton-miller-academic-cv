@@ -2,8 +2,9 @@
 """Build every talk/examination asset from data/events.csv (the single source).
 
 Outputs (all committed, so Overleaf needs no Python):
-  figures/events_map.pdf            world map (+ Europe panel) of in-person/hybrid events;
-                                    marker shape/colour = type, marker area = events per location
+  figures/events_map.pdf            world map (+ Europe panel) of all events with coordinates;
+                                    online talks and remote examinations are placed at the host's
+                                    city; marker shape/colour = type, marker area = events per location
   generated/events_full_<section>.tex   cv-full lists, verbatim `cv_full_text`, legacy order
   generated/talks_long.tex / talks_short.tex   condensed talk lists for the polished CVs
   generated/exams_long.tex / exams_short.tex   condensed examination lists
@@ -14,10 +15,11 @@ data/events.csv columns
   type          keynote | invited talk | panel | workshop | conference seminar |
                 guest lecture | PhD examination
   institution   institution or event, LaTeX (as printed in bold in the CV)
-  city, country, lat, lon      location (city 'Online' and empty lat/lon for online events)
+  city, country, lat, lon      location of the event, or of the HOST for online talks and remote
+                               examinations (leave lat/lon empty if unknown -> not mapped)
   year          year of the event
   mode          in-person | hybrid | online | written | unspecified
-                (only in-person and hybrid events are mapped)
+                (all modes are mapped at city/lat/lon; lists print 'Online' for online)
   title         talk title (LaTeX), empty for examinations
   candidate     examinations only
   role          examinations only (e.g. 'Ph.D. Dissertation Examiner')
@@ -52,7 +54,8 @@ STYLE = OrderedDict([
     ("guest lecture", ("Guest lecture", "D", "#35978f")),
     ("PhD examination", ("Ph.D./Master's examination", "P", "#4d4d4d")),
 ])
-MAPPED_MODES = {"in-person", "hybrid"}
+MAPPED_MODES = {"in-person", "hybrid"}          # "in person" for the talk-by-country list and stats
+MAP_MODES = {"in-person", "hybrid", "online", "written", "unspecified"}  # all modes go on the map
 TALK_TYPES = [t for t in STYLE if t not in ("keynote", "PhD examination")]
 
 
@@ -84,7 +87,7 @@ def make_map(rows):
 
     pts = Counter()
     for r in rows:
-        if r["mode"] in MAPPED_MODES and r["lat"] and r["lon"]:
+        if r["mode"] in MAP_MODES and r["lat"] and r["lon"]:
             pts[(r["city"], r["country"], float(r["lat"]), float(r["lon"]), r["type"])] += 1
 
     def size(n):
@@ -166,7 +169,7 @@ def norm_title(t):
 
 
 def place(r):
-    return "Online" if r["mode"] == "online" and r["city"] in ("Online", "") else r["city"]
+    return "Online" if r["mode"] == "online" else r["city"]
 
 
 def years_str(years):
@@ -212,7 +215,7 @@ def stats(rows):
         TalkInPerson=sum(r["mode"] in MAPPED_MODES for r in talks),
         TalkCountries=len({r["country"] for r in talks if r["mode"] in MAPPED_MODES and r["country"]}),
         AllCountries=len({r["country"] for r in rows if r["country"]}),
-        MappedEvents=sum(r["mode"] in MAPPED_MODES and bool(r["lat"]) for r in rows),
+        MappedEvents=sum(r["mode"] in MAP_MODES and bool(r["lat"]) for r in rows),
     )
     out = [header("generated/events_stats.tex")]
     out += [f"\\newcommand*{{\\cvev{k}}}{{{v}}}" for k, v in s.items()]
@@ -323,6 +326,11 @@ def main():
     talks_short(rows, s)
     exams_long(rows)
     exams_short(rows, s)
+    unm = [r for r in rows if not r["lat"]]
+    if unm:
+        print(f"Not mapped (no host coordinates): {len(unm)}")
+        for r in unm:
+            print(f"   {r['event_id']:>4} {r['institution'][:80]}")
     print(f"{len(rows)} events; {sum(pts.values())} mapped at {len({k[:4] for k in pts})} locations -> {FIG.relative_to(ROOT)}")
     for k, v in s.items():
         print(f"  {k:<26} {v}")
