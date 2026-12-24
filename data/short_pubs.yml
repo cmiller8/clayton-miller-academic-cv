@@ -4,4 +4,53 @@
 #             (each pinned paper appears in its own subtheme; counts toward top 10 / top 5)
 #   excluded: never shown in the polished lists (still in cv-full)
 pinned: []
-excluded: []
+excluded:
+  - Nazarian2021-project        # Project Coolbit (removed at Clayton's request, Dec 2026)
+
+# Papers whose LAST or CORRESPONDING author (other than Miller C) is another
+# professor are discounted by this factor. Names exactly as written in pubs.bib.
+# By default papers where Miller C is corresponding (*) or last author are NOT discounted,
+# even if another professor is last/corresponding; set to true to discount them too.
+other_professor_discount: 0.8
+discount_even_if_miller_corresponding_or_last: false
+other_professors:
+  - Schlueter A
+  - Biljecki F
+  - Chong A
+  - Stouffs R
+  - Nagy Z
+  - Kazmi H
+  - Meggers F
+  - Zeiler W
+  - Licina D
+  - Schiavon S
+  - Sekhar C
+  - Xiao F
+  - van Treeck C
+  - Jørgensen BN
+  - Wong NH
+  - Sonta A
+  - Rysanek A
+  - Rysanek AM
+  - Pruckner M
+  - van Ameijde J
+  - Pisello AL
+  - Streblow R
+  - Paradiso JA
+  - Paradiso J
+  - Eicker U
+  - Auer T
+  - Masullo M
+  - Dong B
+  - Norford L
+  - Jain RK
+  - Haberl J
+  - O’Brien W
+  - Stoter J
+  - Tanabe SI
+  - Wallbaum H
+  - Poolla K
+  - Gunay B
+  - Teitelbaum E
+  - Nazarian N
+  - Chinazzo G

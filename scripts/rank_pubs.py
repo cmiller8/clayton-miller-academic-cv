@@ -13,6 +13,10 @@ Steps
        metric     = cited_by_count / max(1, current_year - pub_year + 1)
                     or, if data/scival_export.csv exists and has the DOI, its FWCI
        multiplier = 1.5 if Miller C is first, corresponding (*) or last author
+       discount   = other_professor_discount (data/short_pubs.yml, e.g. 0.8) if the last
+                    or a corresponding author other than Miller C is in other_professors
+                    and Miller C is neither corresponding nor last author (switch:
+                    discount_even_if_miller_corresponding_or_last)
   4. Per subtheme: pinned papers from data/short_pubs.yml first (in the given
      order), then by score; excluded papers are dropped.
      Long CV = top 10, short CV = first 5 of the same list.
@@ -86,6 +90,22 @@ def my_role(e):
     if i == n and n > 1:
         roles.append("last")
     return "+".join(roles)
+
+
+def other_prof(e, profs, own_too=False):
+    """Name of another professor who is last or corresponding author, else ''.
+    Unless own_too, papers where Miller C is corresponding or last author are never discounted."""
+    n = len(e["names"])
+    role = my_role(e)
+    if not own_too and ("corresponding" in role or "last" in role):
+        return ""
+    for i, nm in enumerate(e["names"], 1):
+        tags = e["ann"].get(i, [])
+        if "me" in tags:
+            continue
+        if (i == n or "corresponding" in tags) and nm in profs:
+            return nm
+    return ""
 
 
 def plain(s):
@@ -193,7 +213,7 @@ def read_scival():
 
 
 # ----------------------------------------------------------------------------- ranking
-def rank(entries, cits, fwci, year, pins, excluded):
+def rank(entries, cits, fwci, year, pins, excluded, profs=(), discount=1.0, own_too=False):
     scored = []
     for e in entries:
         if e["type"] not in RANKED_TYPES or not e["subtheme"]:
@@ -209,8 +229,11 @@ def rank(entries, cits, fwci, year, pins, excluded):
             metric, basis = cites / age, "cites/yr"
         role = my_role(e)
         mult = 1.5 if role else 1.0
+        prof = other_prof(e, profs, own_too)
+        disc = discount if prof else 1.0
         scored.append({**e, "cites": cites, "age": age, "metric": metric, "basis": basis,
-                       "role": role, "mult": mult, "score": metric * mult,
+                       "role": role, "mult": mult, "other_prof": prof, "disc": disc,
+                       "score": metric * mult * disc,
                        "pinned": e["key"] in pins, "excluded": e["key"] in excluded})
     by_sub = {}
     for s in scored:
@@ -260,6 +283,9 @@ def main():
     themes = cfg["themes"]
     pinscfg = yaml.safe_load(open(PINS)) or {}
     pins, excluded = list(pinscfg.get("pinned") or []), set(pinscfg.get("excluded") or [])
+    profs = set(pinscfg.get("other_professors") or [])
+    discount = float(pinscfg.get("other_professor_discount", 1.0))
+    own_too = bool(pinscfg.get("discount_even_if_miller_corresponding_or_last", False))
     keys = {e["key"] for e in entries}
     for k in pins + list(excluded):
         if k not in keys:
@@ -271,11 +297,11 @@ def main():
         write_citations(fetch_citations(entries, old))
     cits = read_citations()
     fwci = read_scival()
-    by_sub = rank(entries, cits, fwci, a.year, pins, excluded)
+    by_sub = rank(entries, cits, fwci, a.year, pins, excluded, profs, discount, own_too)
 
     # ranked_pubs.csv: every ranked candidate
     cols = ["subtheme", "rank", "in_long", "in_short", "key", "type", "year", "cites", "age", "basis",
-            "metric", "role", "mult", "score", "pinned", "excluded", "title"]
+            "metric", "role", "mult", "other_prof", "disc", "score", "pinned", "excluded", "title"]
     with open(RANKED, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -292,13 +318,14 @@ def main():
 
     # report
     unassigned = [e["key"] for e in entries if e["type"] in RANKED_TYPES and not e["subtheme"]]
+    print("Excluded:", ", ".join(sorted(excluded)) or "none")
     for t, tdef in themes.items():
         for sub, sdef in tdef["subthemes"].items():
             lst = [s for s in by_sub.get(sub, []) if s["rank"]]
             print(f"\n{sub} {sdef['name']}  ({len(lst)} ranked candidates)")
             for s in lst[: a.top_long]:
                 flag = "P" if s["pinned"] else ("S" if s["rank"] <= a.top_short else " ")
-                print(f"  {s['rank']:>2}{flag} {s['score']:6.2f} = {s['metric']:5.2f} {s['basis']} x{s['mult']:.1f}"
+                print(f"  {s['rank']:>2}{flag} {s['score']:6.2f} = {s['metric']:5.2f} {s['basis']} x{s['mult']:.1f} x{s['disc']:.1f}"
                       f"  ({s['cites']} cites, {s['year']})  {s['names'][0]}: {plain(s['title'])[:70]}")
     print(f"\nNot ranked (no subtheme): {', '.join(unassigned) or 'none'}")
     print(f"Wrote {RANKED.relative_to(ROOT)}, generated/pubs_long.tex, generated/pubs_short.tex")
