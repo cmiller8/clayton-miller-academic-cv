@@ -142,4 +142,135 @@
   \setbox0\vbox{\printbibliography[#2,env=cvcountenv,heading=none]}%
   \immediate\write\@auxout{\string\csgdef{cvn@#1}{\the\value{cvcnt}}}}
 \newcommand*{\cvcount}[1]{\ifcsdef{cvn@#1}{\csuse{cvn@#1}}{\textbf{??}}}
+% \cvcountnoun{key}{singular}{plural} -> "1 book chapter" / "4 editorials"
+\newcommand*{\cvcountnoun}[3]{\cvcount{#1}~\ifcsdef{cvn@#1}{\ifnum\csuse{cvn@#1}=1 #2\else #3\fi}{#3}}
 \makeatother
+
+%==============================================================================
+% Polished versions (cv-long / cv-short): layout macros used by sections/*.tex
+% and by the generated/*.tex files.
+%==============================================================================
+\input{generated/events_stats}%   \cvev... counts from data/events.csv (scripts/make_map.py)
+\input{generated/funding_stats}%  \cvFundingTotal, \cvFundingPI (scripts/funding_totals.py)
+
+% Polished versions: tighter list spacing (cv-full keeps the legacy spacing).
+\ifpolishedcv
+\usepackage{enumitem}
+\setlist{itemsep=1pt, parsep=0pt, topsep=3pt, partopsep=0pt}
+\setlength{\emergencystretch}{2em}% avoids overfull lines in long DOI-linked titles
+\makeatletter% same heading fonts as the legacy CV, less vertical space
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex\@plus -1ex \@minus -.2ex}{1.0ex \@plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2.0ex\@plus -1ex \@minus -.2ex}{0.8ex \@plus .2ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\fi
+% \cvdetail{...}: descriptive text left out of cv-short
+\newcommand{\cvdetail}[1]{\ifshortcv\else#1\fi}
+
+% Rounded funding totals: approved for display in the polished versions only.
+\newif\ifcvshowfundingtotals
+\ifpolishedcv\cvshowfundingtotalstrue\fi
+
+% Clearly marked placeholder for numbers that must be filled in by hand.
+\newcommand*{\cvplaceholder}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+% Themed publications (generated/pubs_{long,short}.tex, scripts/rank_pubs.py)
+\newcommand*{\cvtheme}[2]{\subsubsection*{#2}}
+\newcommand*{\cvsubtheme}[3]{%
+  \par\smallskip\noindent\textbf{#2.} {\itshape #3}\par\nopagebreak}
+\newenvironment{cvrankedpubs}
+  {\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}}
+  {\end{itemize}}
+\newcommand*{\cvscholarurl}{}
+\newcommand*{\cvsetscholarurl}[1]{\renewcommand*{\cvscholarurl}{#1}}
+\newcommand*{\cvscholarline}{%
+  \par\medskip\noindent
+  Complete list on \href{\cvscholarurl}{Google Scholar}:
+  \cvcount{journal} journal articles, \cvcount{conference} conference papers in total.\par}
+
+% Condensed talk and examination lists (generated/talks_*.tex, exams_*.tex)
+\newenvironment{cvcompactlist}
+  {\begin{multicols}{2}\footnotesize\raggedright
+   \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}}
+  {\end{itemize}\end{multicols}}
+% cv-short talks: \cvcountry{Country} followed by one \item per institution
+\newenvironment{cvbycountry}
+  {\begin{multicols}{2}\footnotesize\raggedright
+   \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}}
+  {\end{itemize}\end{multicols}}
+\newcommand*{\cvcountry}[1]{\item[]\hspace*{-\leftmargin}\textbf{#1}\nopagebreak}
+\newenvironment{cvcountrylist}
+  {\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}}
+  {\end{itemize}}
+\newenvironment{cvexamlist}
+  {\begin{multicols}{2}\footnotesize
+   \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}}
+  {\end{itemize}\end{multicols}}
+
+% One-line role summaries: \cvservice{role, unit, dates.}{detail sentences}
+% (cv-short prints only the role part)
+\newcommand{\cvservice}[2]{#1\ifshortcv\else\space#2\fi}
+
+% Lists that cv-short replaces by a count:
+%   \cvlist{key}{<list>} prints <list> unless toggle cvprintlist is false;
+%   in that case it only counts the \item's, available as \cvitems{key}.
+\newtoggle{cvprintlist}\toggletrue{cvprintlist}
+\newcounter{cvitemcnt}
+\makeatletter
+\newcommand{\cvlist}[2]{%
+  \iftoggle{cvprintlist}{#2}{%
+    \setcounter{cvitemcnt}{0}%
+    \setbox0\vbox{\let\cv@@item\@item
+      \def\@item[##1]{\stepcounter{cvitemcnt}\cv@@item[##1]}#2}%
+    \csxdef{cvitems@#1}{\the\value{cvitemcnt}}}}
+\newcommand*{\cvitems}[1]{\ifcsdef{cvitems@#1}{\csuse{cvitems@#1}}{\textbf{??}}}
+
+% Journal and grant reviewing: one source, full list or one line.
+%   \cvrevjournal{Name} / \cvrevjournal*{Name} (* = named in the polished one-liner)
+\newcounter{cvjournals}
+\newif\ifcv@firstj
+\newcommand*{\cv@featured}{}
+\newcommand{\cvrevjournals}[1]{%
+  \setcounter{cvjournals}{0}\cv@firstjtrue\gdef\cv@featured{}%
+  \ifpolishedcv
+    \setbox0\hbox{#1}%
+    Peer reviewer for \arabic{cvjournals} journals, including \cv@featured.%
+  \else
+    Publication Peer Reviewer for #1%
+  \fi}
+\newcommand*{\cvrevjournal}{\@ifstar{\cv@revj{1}}{\cv@revj{0}}}
+\newcommand*{\cv@revj}[2]{%
+  \stepcounter{cvjournals}%
+  \ifpolishedcv
+    \ifnum#1=1 \ifx\cv@featured\@empty\gdef\cv@featured{#2}\else\g@addto@macro\cv@featured{, #2}\fi\fi
+  \else
+    \ifcv@firstj\global\cv@firstjfalse\else, \fi\textbf{#2}%
+  \fi}
+%   \cvgrantreview{program}{agency (bold in cv-full)}{short agency name}{year}
+\newcommand*{\cv@grantagencies}{}
+\newcommand{\cvgrantreviews}[1]{%
+  \ifpolishedcv
+    \gdef\cv@grantagencies{}%
+    \setbox0\hbox{#1}%
+    \def\do##1{\ifx\cv@gsep\relax\let\cv@gsep\empty\else; \fi ##1 (\csuse{cv@gyears@\detokenize{##1}})}%
+    \let\cv@gsep\relax
+    Grant proposal reviewer for \dolistloop{\cv@grantagencies}.%
+  \else
+    \begin{itemize}#1\end{itemize}%
+  \fi}
+\newcommand{\cvgrantreview}[4]{%
+  \ifpolishedcv
+    \edef\cv@gkey{\detokenize{#3}}%
+    \ifcsdef{cv@gyears@\cv@gkey}
+      {\xifinlistcs{#4}{cv@gylist@\cv@gkey}{}%
+         {\csgappto{cv@gyears@\cv@gkey}{, #4}\listcsgadd{cv@gylist@\cv@gkey}{#4}}}
+      {\csgdef{cv@gyears@\cv@gkey}{#4}\listcsgadd{cv@gylist@\cv@gkey}{#4}%
+       \listgadd{\cv@grantagencies}{#3}}%
+  \else
+    \item #1, \textbf{#2}, #4
+  \fi}
+\makeatother
+
+% "At a glance" box on page 1 of the polished versions (sections/glance.tex)
+\tcbset{cvglance/.style={enhanced, breakable=false, colback=gray!6, colframe=gray!55,
+  boxrule=0.5pt, arc=1pt, left=5pt, right=5pt, top=3pt, bottom=3pt,
+  fonttitle=\bfseries, coltitle=black, colbacktitle=gray!18, title=At a glance}}
