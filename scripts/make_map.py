@@ -235,17 +235,6 @@ def keynote_block(rows):
     return out
 
 
-def keynote_block_short(rows):
-    """cv-short: one line per keynote -- event, city (or Online), year, title."""
-    keys = sorted([r for r in rows if r["type"] == "keynote"],
-                  key=lambda r: (-r["year"], SECTIONS.index(r["cv_section"]), r["cv_order"]))
-    out = ["\\subsubsection*{Keynote Presentations}", "\\begin{cvcountrylist}"]
-    for r in keys:
-        out.append(f"\\item \\textbf{{{esc_amp(r['institution'])}}}, {place(r)}, {r['year']} -- \\emph{{{r['title']}}}")
-    out.append("\\end{cvcountrylist}")
-    return out
-
-
 def talks_long(rows):
     out = [header("generated/talks_long.tex")]
     out += keynote_block(rows)
@@ -278,7 +267,7 @@ def talks_long(rows):
 
 def talks_short(rows, s):
     out = [header("generated/talks_short.tex")]
-    out += keynote_block_short(rows)
+    out += keynote_block(rows)
     other = [r for r in rows if r["type"] in TALK_TYPES and r["mode"] in MAPPED_MODES]
     online = [r for r in rows if r["type"] in TALK_TYPES and r["mode"] == "online"]
     by_country = defaultdict(lambda: defaultdict(list))
