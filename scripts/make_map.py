@@ -8,7 +8,7 @@ Outputs (all committed, so Overleaf needs no Python):
   generated/events_full_<section>.tex   cv-full lists, verbatim `cv_full_text`, legacy order
   generated/talks_long.tex / talks_short.tex   condensed talk lists for the polished CVs
   generated/exams_long.tex / exams_short.tex   condensed examination lists
-  generated/events_stats.tex        counts used in the text and the "At a glance" box
+  generated/events_stats.tex        counts used in the text
 
 data/events.csv columns
   event_id      running number (any unique integer)

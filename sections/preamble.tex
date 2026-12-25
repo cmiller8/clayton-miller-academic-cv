@@ -63,7 +63,6 @@
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{booktabs}
-\usepackage[most]{tcolorbox}
 
 %==============================================================================
 % Publications: pubs.bib via biblatex + biber
@@ -170,8 +169,6 @@
 \newif\ifcvshowfundingtotals
 \ifpolishedcv\cvshowfundingtotalstrue\fi
 
-% Clearly marked placeholder for numbers that must be filled in by hand.
-\newcommand*{\cvplaceholder}[1]{\textcolor{red}{\textbf{[#1]}}}
 
 % Themed publications (generated/pubs_{long,short}.tex, scripts/rank_pubs.py)
 \newcommand*{\cvtheme}[2]{\subsubsection*{#2}}
@@ -270,7 +267,3 @@
   \fi}
 \makeatother
 
-% "At a glance" box on page 1 of the polished versions (sections/glance.tex)
-\tcbset{cvglance/.style={enhanced, breakable=false, colback=gray!6, colframe=gray!55,
-  boxrule=0.5pt, arc=1pt, left=5pt, right=5pt, top=3pt, bottom=3pt,
-  fonttitle=\bfseries, coltitle=black, colbacktitle=gray!18, title=At a glance}}

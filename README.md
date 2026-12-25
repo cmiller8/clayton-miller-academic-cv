@@ -5,7 +5,7 @@ Three versions of the CV are built from one shared source.
 | Version | File | Purpose | Length |
 |---|---|---|---|
 | Full | `cv-full.tex` | Master record: every entry, chronological lists, no map | 29 pages |
-| Long | `cv-long.tex` | Polished: themed publications (top 10 per subtheme), map, keynotes in full, condensed talks and exams, conference table, "At a glance" box | 18 pages |
+| Long | `cv-long.tex` | Polished: themed publications (top 10 per subtheme), map, keynotes in full, condensed talks and exams, conference table | 17 pages |
 | Short | `cv-short.tex` | SMU website: same structure, top 5 per subtheme, talks by country, exam summary | 10 pages |
 
 The frozen pre-split CV is kept in `legacy/` (`CV_2026-12.tex` / `.pdf`) for comparison.
@@ -20,7 +20,6 @@ The frozen pre-split CV is kept in `legacy/` (`CV_2026-12.tex` / `.pdf`) for com
 | Ranking overrides | `data/short_pubs.yml` | Pinned and excluded papers, other-professor discount |
 | Everything else | `sections/*.tex` | One file per CV section, shared by all versions |
 | Layout and macros | `sections/preamble.tex` | Version toggles, biblatex setup, polished-version macros |
-| "At a glance" box | `sections/glance.tex` | Numbers are computed; the two red `[TO FILL]` fields are filled in by hand |
 
 Version-specific content is switched inside the section files with `\iffullcv`, `\iflongcv`, `\ifshortcv` and `\ifpolishedcv` (long or short).
 Do not edit anything in `generated/` or `figures/events_map.pdf` by hand: the scripts below rewrite them.
@@ -73,7 +72,7 @@ The script docstring explains every option.
    - `cv_section` (which full-CV list, for example `university_talks` or `exams_external`), `cv_order` (`0` puts it at the top of that list) and `cv_item` (a new unique id).
    - `cv_full_text`: the item exactly as it should print in the full CV (LaTeX, same style as the neighbouring rows).
 2. Run `python3 scripts/make_map.py`.
-   It rewrites the map, the full-CV lists, the condensed long/short lists and `generated/events_stats.tex` (counts in the text and in the "At a glance" box).
+   It rewrites the map, the full-CV lists, the condensed long/short lists and `generated/events_stats.tex` (counts used in the text).
 
 ## Other generated pieces
 
@@ -99,7 +98,7 @@ Requirements: a TeX distribution with `pdflatex` and `biber`; Python 3 with `pip
 ```
 
 Each version runs pdflatex → biber → pdflatex → pdflatex and prints its page count and warnings.
-Publication counts ("N journal articles", the box on page 1) come from the `.aux` file, so they need the full sequence.
+Publication counts ("N journal articles") come from the `.aux` file, so they need the full sequence.
 
 ### In Overleaf
 
