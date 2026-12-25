@@ -6,6 +6,17 @@
 
 % International visibility of my research has been primarily through the research leadership roles outlined in the previous sections, in addition to the following lists of public research talks worldwide. I have given or been invited to give five keynote talks at several conferences and symposia. I have been invited to conduct research lectures 34 additional times with hosts from Stanford, Princeton, ETH Zurich, Yale, and numerous ASHRAE conferences.
 
+\ifpolishedcv
+\subsection*{Invited Talks and Keynotes}
+\hrule
+\vspace{0.2cm}
+\begin{center}
+\includegraphics[width=\ifshortcv0.85\fi\linewidth]{figures/events_map.pdf}\\[-2pt]
+{\footnotesize Locations of \cvevMappedEvents{} keynotes, invited talks, panels and Ph.D./Master's examinations; online and remote events are shown at the host's city.}
+\end{center}
+\iflongcv\input{generated/talks_long}\fi
+\ifshortcv\input{generated/talks_short}\fi
+\else
 \subsubsection*{Highlighted Major Keynote Presentations}
 % Commented-out lines that sat inside this list in the legacy CV (kept for reference):
   % CLIMA is held every three years and has had over 10,000 attendees from 41 countries giving around 5,000 presentations since its inception.
@@ -26,3 +37,4 @@
 
 \subsubsection*{Invited/Guest Research Talks/Visits at Universities/Organizations}
 \input{generated/events_full_university_talks}% list generated from data/events.csv (scripts/make_map.py)
+\fi

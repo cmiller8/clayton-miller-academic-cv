@@ -2,8 +2,10 @@
 \subsection*{Theses and Dissertations}
 \hrule
 \vspace{0.2cm}
+\ifshortcv\togglefalse{cvprintlist}\fi
 
-\subsubsection*{Ph.D./Master's Degree (Research) Supervisor}
+\iftoggle{cvprintlist}{\subsubsection*{Ph.D./Master's Degree (Research) Supervisor}}{}
+\cvlist{phd}{%
 \begin{etaremune}
 \item 
 Cherry Kim – Started primary supervision of \textbf{NUS Ph.D.} in Jul. 2025, Transitioned official NUS supervision role to Adrian Chong (but maintained collaborative role in my SMU position) in Aug. 2025
@@ -21,18 +23,26 @@ Matias Quintana - Started primary supervision of \textbf{NUS Ph.D.} in Aug. 2018
 Mahmoud Abdelrahman - Started primary supervision of \textbf{NUS Ph.D.} in Aug. 2018, Passed Qualifying Exam in Oct. 2020, Defended successfully in Mar. 2022, Completed in Apr. 2022
 \item
 Irvin Tang Kaijun - Started NUS Ph.D. in Jan. 2017, Transitioned to my primary supervision in Oct. 2017, Transitioned to \textbf{NUS Master's Degree (Research)} in Jun. 2021, Submitted MSc. in Jan. 2022, Completed MSc. in Jun. 2022
-\end{etaremune}
+\end{etaremune}}
 
+\iffullcv
 \subsubsection*{Internal Ph.D./Master's Degree Qualifying Exam and Dissertation/Thesis Examiner}
 \input{generated/events_full_exams_internal}% list generated from data/events.csv (scripts/make_map.py)
 
 \subsubsection*{External Ph.D./Master's Degree Examiner/Reviewer and/or Committee Member/Co-Advisor}
 \input{generated/events_full_exams_external}% list generated from data/events.csv (scripts/make_map.py)
+\fi
+\iflongcv
+\subsubsection*{Ph.D./Master's Examiner}
+\noindent Examiner in \cvevExamEvents{} Ph.D. and Master's examinations of \cvevExamCandidates{} candidates at \cvevExamInstitutions{} universities in \cvevExamCountries{} countries.
+\input{generated/exams_long}% generated from data/events.csv (scripts/make_map.py)
+\fi
 
-\subsubsection*{Post-Doctoral Researcher Supervisor}
+\iftoggle{cvprintlist}{\subsubsection*{Post-Doctoral Researcher Supervisor}}{}
 
 % Another dimension of research contribution is the management of research staff. The following lists outline the six post-doctoral and five associate researchers in NUS.
 
+\cvlist{postdoc}{%
 \begin{etaremune}
 \item 
 Dr. Mario Frei - \textbf{Dr. sc. ETH Z\"urich} - Jan. 2021 - Present (Co-supervised with Bon-Gang Hwang and Daniel Wong from NUS in 2021 and with Filip Biljecki in 2022-2024. Now based in the BEARS organization and co-supervised by Stefano Schiavon in 2024 - Present)
@@ -52,9 +62,10 @@ Dr. Prageeth Jayathissa - \textbf{Dr. sc. ETH Z\"urich} - Nov. 2018 - Jan. 2020
 Dr. Pandarasamy Arjunan - \textbf{Ph.D. from IIIT Dehli} - Aug. 2018 - Feb. 2020 (Based within BEARS SBB2 Lab - Co-supervised with Kameshwar Poolla from UC Berkeley)
 \item 
 Dr. Jayashree Chadalawada - \textbf{Ph.D. from NUS} - Jan. 2018 - Jun. 2019 
-\end{etaremune}
+\end{etaremune}}
 
-\subsubsection*{Researcher Supervisor}
+\iftoggle{cvprintlist}{\subsubsection*{Researcher Supervisor}}{}
+\cvlist{researcher}{%
 \begin{etaremune}
 \item
 Yun Xuan Chua - \textbf{NUS Research Assistant} - Feb. 2022 - Present (Co-supervised with Daniel Wong from NUS in 2022 and Jason Lee from NUS in 2025 to Present)
@@ -68,9 +79,10 @@ Jonathan Roth - \textbf{Research Associate and Stanford University Ph.D. Student
 Tapeesh Sood - \textbf{Research Associate} - Sep. 2017 - Jun. 2019
 \item 
 Dongkyu Lee - \textbf{Research Associate} - Dec. 2017 - Jun. 2018
-\end{etaremune}
+\end{etaremune}}
 
-\subsubsection*{Visiting Researcher/Fulbright Student Fellow Hosting}
+\iftoggle{cvprintlist}{\subsubsection*{Visiting Researcher/Fulbright Student Fellow Hosting}}{}
+\cvlist{visiting}{%
 \begin{etaremune}
 \item
 Xue Cui - Non-graduating NUS Research Exchange and \textbf{Hong Kong Polytechnic University Ph.D. Student} - Feb. - Aug. 2025
@@ -100,7 +112,7 @@ Julien Leprince - Non-graduating Research Exchange and \textbf{Eindhoven Univers
 Ananya Joshi - \textbf{Fulbright Scholar to Singapore} and \textbf{Carnegie Mellon University Ph.D. Student} - Aug. 2019 - Jun. 2020
 \item
 Anjukan Kathirgamanathan - \textbf{Universitas 21 Visiting Ph.D. Student Exchange Student} - Apr. - May 2019
-\end{etaremune}
+\end{etaremune}}
 
 % \subsubsection*{Teaching Development Courses Attended}
 
@@ -109,3 +121,10 @@ Anjukan Kathirgamanathan - \textbf{Universitas 21 Visiting Ph.D. Student Exchang
 % \item \textbf{NUS Professional Development Programme (Teaching)}, January 2020 Cohort 
 
 % \end{itemize}
+\toggletrue{cvprintlist}
+\ifshortcv
+\subsubsection*{Supervision}
+\noindent Supervisor or co-supervisor of \cvitems{phd} Ph.D./Master's (Research) students, \cvitems{postdoc} postdoctoral researchers and \cvitems{researcher} research staff; host of \cvitems{visiting} visiting researchers and Fulbright fellows.
+\subsubsection*{Ph.D./Master's Examiner}
+\input{generated/exams_short}% generated from data/events.csv (scripts/make_map.py)
+\fi

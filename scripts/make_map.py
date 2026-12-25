@@ -202,13 +202,14 @@ def stats(rows):
     ext_cand = {(r["candidate"], r["institution"]) for r in ext}
     phd_cand = {(r["candidate"], r["institution"]) for r in ex if "Ph.D" in r["role"]}
     ex_countries = {r["country"] for r in ex if r["country"]}
+    phd_countries = {r["country"] for r in ex if "Ph.D" in r["role"] and r["country"]}
     s = OrderedDict(
         ExamEvents=len(ex), ExamCandidates=len(cand), ExamPhDCandidates=len(phd_cand),
         ExamExternalCandidates=len(ext_cand), ExamExternalEvents=len(ext),
         ExamInternalEvents=len(ex) - len(ext),
         ExamInstitutions=len({r["institution"] for r in ex}),
         ExamExternalInstitutions=len({r["institution"] for r in ext}),
-        ExamCountries=len(ex_countries),
+        ExamCountries=len(ex_countries), ExamPhDCountries=len(phd_countries),
         TalkEvents=len(talks),
         TalkKeynotes=sum(r["type"] == "keynote" for r in talks),
         TalkOnline=sum(r["mode"] == "online" for r in talks),
@@ -231,6 +232,17 @@ def keynote_block(rows):
     for r in keys:
         out += ["\\item", r["cv_full_text"]]
     out.append("\\end{etaremune}")
+    return out
+
+
+def keynote_block_short(rows):
+    """cv-short: one line per keynote -- event, city (or Online), year, title."""
+    keys = sorted([r for r in rows if r["type"] == "keynote"],
+                  key=lambda r: (-r["year"], SECTIONS.index(r["cv_section"]), r["cv_order"]))
+    out = ["\\subsubsection*{Keynote Presentations}", "\\begin{cvcountrylist}"]
+    for r in keys:
+        out.append(f"\\item \\textbf{{{esc_amp(r['institution'])}}}, {place(r)}, {r['year']} -- \\emph{{{r['title']}}}")
+    out.append("\\end{cvcountrylist}")
     return out
 
 
@@ -266,19 +278,19 @@ def talks_long(rows):
 
 def talks_short(rows, s):
     out = [header("generated/talks_short.tex")]
-    out += keynote_block(rows)
+    out += keynote_block_short(rows)
     other = [r for r in rows if r["type"] in TALK_TYPES and r["mode"] in MAPPED_MODES]
     online = [r for r in rows if r["type"] in TALK_TYPES and r["mode"] == "online"]
     by_country = defaultdict(lambda: defaultdict(list))
     for r in other:
-        by_country[r["country"]][r["institution"]].append(r["year"])
-    out += ["\\subsubsection*{Invited Talks, Panels and Seminars by Country}", "\\begin{cvcountrylist}"]
+        by_country[r["country"]][r["institution"].split(" - ")[0].strip()].append(r["year"])
+    out += ["\\subsubsection*{Invited Talks, Panels and Seminars by Country}", "\\begin{cvbycountry}"]
     order = sorted(by_country, key=lambda c: (-sum(len(v) for v in by_country[c].values()), c))
     for c in order:
+        out.append(f"\\cvcountry{{{c}}}")
         insts = sorted(by_country[c].items(), key=lambda kv: (-max(kv[1]), kv[0]))
-        body = "; ".join(f"{esc_amp(i)} ({years_str(y)})" for i, y in insts)
-        out.append(f"\\item \\textbf{{{c}}}: {body}")
-    out.append("\\end{cvcountrylist}")
+        out += [f"\\item {esc_amp(i)} ({years_str(y)})" for i, y in insts]
+    out.append("\\end{cvbycountry}")
     out.append(f"\\noindent Plus {len(online)} online invited talks, panels and webinars.")
     (GEN / "talks_short.tex").write_text("\n".join(out) + "\n")
 

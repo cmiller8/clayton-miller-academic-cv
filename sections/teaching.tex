@@ -11,6 +11,8 @@
 \end{itemize}
 
 \subsubsection*{National University of Singapore (NUS)}
+\ifshortcv\togglefalse{cvprintlist}\fi
+\cvlist{nusteach}{%
 \begin{itemize}
 \item Course Coordinator, Lecturer (100\% of the lectures), and Course Founder, \textbf{BPS5229 Data Science for the Built Environment}, 2019 - 2025
 \item Course Coordinator, Co-Lecturer (70\% of the lectures), \textbf{BPS5223 Passive Design}, with Assoc. Prof. David Cheong, 2017 - 2024
@@ -21,8 +23,13 @@
 \item Co-Lecturer (46\% of the lectures), \textbf{PF4501 Total Building Performance}, with Assoc. Prof. Kwok Wai Tham, 2017 - 2020%, NUS
 \item Co-Lecturer (23\% of the lectures), \textbf{BPS5228 Building Materials and Structures}, with Asst. Prof. Kwok Wei Shah, 2017 - 2019%, NUS
 \item Co-Lecturer (46\% of the lectures), \textbf{PF2501/PF2102 Structural Systems}, with Assoc. Prof. Yang Miang Goh, 2017 - 2019%, NUS
-\end{itemize}
+\end{itemize}}
+\toggletrue{cvprintlist}
+\ifshortcv
+\noindent Taught or co-taught \cvitems{nusteach} courses at NUS, 2017--2025, including the edX MOOC \emph{Data Science for Construction, Architecture and Engineering} with 43,500\texttt{+} participants (details in the full CV).
+\fi
 
+\ifshortcv\else
 \subsubsection*{Executive Courses and Workshops}
 \begin{etaremune}
 \item 
@@ -39,6 +46,9 @@ the Built Environment} - Lecture (Paid Consulting) - Mar. 2026
 % \item
 % \textbf{Arm in Arm Training and Consultancy - Ministry of Education (MOE)} - Singapore - \emph{Future Cities/ Data Driven Building Design Presentation to MOE Students} (Paid Consulting) - Aug. 2017 
 \end{etaremune}
+\fi
 
+\ifpolishedcv\else% polished versions: guest lectures appear in the condensed talk lists
 \subsubsection*{Guest Teaching Lectures}
 \input{generated/events_full_guest_lectures}% list generated from data/events.csv (scripts/make_map.py)
+\fi
