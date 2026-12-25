@@ -45,7 +45,7 @@ def resolve_inputs(path, toggles):
 
 def eval_toggles(text, toggles):
     out, stack = [], []
-    tok = re.compile(r"\\if(fullcv|longcv|shortcv|polishedcv)\b|\\else\b|\\fi\b")
+    tok = re.compile(r"\\if(fullcv|longcv|shortcv|polishedcv|cvshowfundingtotals)\b|\\else\b|\\fi\b")
     pos = 0
     for m in tok.finditer(text):
         active = all(stack)
@@ -79,7 +79,7 @@ def tex_section_counts(text, bibc=None):
     for i in range(1, len(parts), 2):
         head, body = norm_head(parts[i]), parts[i + 1]
         body = re.split(r"\\subsection\*\{", body)[0]
-        n = len(re.findall(r"\\item\b", body))
+        n = len(re.findall(r"\\item\b|\\cvgrantreview\b", body))
         if bibc is not None:
             for t in re.findall(r"\\printbibliography\[type=(\w+)", body):
                 n += bibc.get(t, 0)
@@ -154,7 +154,7 @@ def main():
     ap.add_argument("--full-pdf", default=ROOT / "cv-full.pdf")
     a = ap.parse_args()
 
-    toggles = dict(fullcv=True, longcv=False, shortcv=False, polishedcv=False)
+    toggles = dict(fullcv=True, longcv=False, shortcv=False, polishedcv=False, cvshowfundingtotals=False)
     legacy = strip_comments(Path(a.legacy_tex).read_text())
     full = resolve_inputs(a.full_tex, toggles)
     bibc = bib_counts(ROOT / "pubs.bib")
