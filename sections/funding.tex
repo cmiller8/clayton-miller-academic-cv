@@ -20,6 +20,12 @@
 % % \end{itemize}
 
 
+\ifpolishedcv
+\ifcvshowfundingtotals
+\noindent Total research and education funding since 2017: \textbf{\cvFundingTotal}, of which \textbf{\cvFundingPI} as PI or Lead PI.
+\fi
+\input{generated/funding_polished}% role, title, years (scripts/funding_totals.py)
+\else
 \begin{etaremune}
 
   % \item \textbf{PI}, \emph{Development of a High-Performance Commercial Office Tower Air-Conditioning System Achieving Best in Class Energy Efficiency}, 2023-2026, Building and Construction Authority (BCA), \href{https://www1.bca.gov.sg/buildsg/buildsg-transformation-fund/green-buildings-innovation-cluster-gbic-programme#:~:text=The%20GBIC%2DDemo%20provides%20building,upcoming%20projects%20or%20existing%20buildings.}{Green Buildings Innovation Cluster - Energy Efficiency Demonstrations Scheme (GBIC-DEMO)} \textbf{SG\$120,000} (Preliminarily Awarded - Notification of award has been given by email, but official Letter of Award (LoA) is still pending)
@@ -71,6 +77,7 @@
   \item \textbf{PI}, \emph{Smart Devices \& Energy Savings in NUS Project}, 2018-2019, (Co-PI from 2017-2018), NUS Office of the Deputy President of Research and Technology (ODPRT)% \textbf{SG\$117,111} \textbf{SG\$553,142}) (Transferred from former PI: Sekhar Kondepudi, NUS Dept. of Building - Total Grant Amount: SG\$670,253 and original grant time frame: 2015-2018)
 
   \end{etaremune}
+\fi
 
 
 % \subsubsection*{Graduate Research Innovation Program (GRIP)}
