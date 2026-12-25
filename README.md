@@ -1,0 +1,111 @@
+# Clayton Miller – Academic CV
+
+Three versions of the CV are built from one shared source.
+
+| Version | File | Purpose | Length |
+|---|---|---|---|
+| Full | `cv-full.tex` | Master record: every entry, chronological lists, no map | 29 pages |
+| Long | `cv-long.tex` | Polished: themed publications (top 10 per subtheme), map, keynotes in full, condensed talks and exams, conference table, "At a glance" box | 18 pages |
+| Short | `cv-short.tex` | SMU website: same structure, top 5 per subtheme, talks by country, exam summary | 10 pages |
+
+The frozen pre-split CV is kept in `legacy/` (`CV_2026-12.tex` / `.pdf`) for comparison.
+
+## Where the content lives
+
+| What | Source | Notes |
+|---|---|---|
+| Publications | `pubs.bib` | Biber data model in `cvdata.dbx` (adds the `venue` field) |
+| Talks and examinations | `data/events.csv` | One row per event; `scripts/make_map.py` builds every list, the map and the statistics |
+| Themes and subthemes | `data/themes.yml` | Names and one-sentence descriptions |
+| Ranking overrides | `data/short_pubs.yml` | Pinned and excluded papers, other-professor discount |
+| Everything else | `sections/*.tex` | One file per CV section, shared by all versions |
+| Layout and macros | `sections/preamble.tex` | Version toggles, biblatex setup, polished-version macros |
+| "At a glance" box | `sections/glance.tex` | Numbers are computed; the two red `[TO FILL]` fields are filled in by hand |
+
+Version-specific content is switched inside the section files with `\iffullcv`, `\iflongcv`, `\ifshortcv` and `\ifpolishedcv` (long or short).
+Do not edit anything in `generated/` or `figures/events_map.pdf` by hand: the scripts below rewrite them.
+The generated files are committed, so Overleaf never needs Python.
+
+## Adding a paper
+
+1. Add an entry to `pubs.bib` in the section for its type (`@article` = journal, `@inproceedings` = conference, `@unpublished` = preprint, `@incollection` = book chapter, `@misc` = editorial).
+   Follow the existing entries:
+
+   ```bibtex
+   @article{Miller2025-make,
+     author      = {{Miller C} and {Chua YX} and {Quintana M} and {Lei B} and {Biljecki F} and {Frei M}},
+     author+an   = {1=me corresponding},
+     title       = {Make yourself comfortable: Nudging urban heat and noise mitigation with ...},
+     venue       = {Build Environ. 2025;284(113388):113388.},
+     year        = {2025},
+     doi         = {10.1016/j.buildenv.2025.113388},
+     url         = {http://dx.doi.org/10.1016/j.buildenv.2025.113388},
+     keywords    = {A, A2}
+   }
+   ```
+
+   - Author names go in double braces exactly as printed (`{Miller C}`).
+   - `author+an` marks positions: `me` = bold Miller C, `corresponding` = trailing `*` (use it only when the corresponding author is not the first author).
+   - `keywords` = theme and subtheme from `data/themes.yml` (for example `{B, B3}`), or `{unassigned}` to keep the paper out of the themed lists.
+   - Within each type, entries are listed newest first, in the order they appear in `pubs.bib`.
+2. Re-run the ranking (next section) so the polished lists pick up the paper.
+3. Build and run `python3 scripts/check_counts.py` if you want to confirm the full CV still contains every legacy entry.
+
+## Re-running the publication ranking
+
+```sh
+python3 scripts/rank_pubs.py --fetch   # about once a year: refresh citation counts, then rank
+python3 scripts/rank_pubs.py           # re-rank from the committed data/citations.csv
+```
+
+The script writes `data/ranked_pubs.csv`, `generated/pubs_long.tex` (top 10 per subtheme) and `generated/pubs_short.tex` (top 5).
+Score = citations per year since publication × 1.5 when Miller C is first, corresponding or last author × 0.8 when another professor in `data/short_pubs.yml` is last or corresponding author (and Miller C is neither).
+To force a paper in or out, add its key to `pinned` or `excluded` in `data/short_pubs.yml`.
+The script docstring explains every option.
+
+## Adding a talk or an examination
+
+1. Add one row to `data/events.csv` (columns are documented at the top of `scripts/make_map.py`):
+   - `type`: `keynote`, `invited talk`, `panel`, `workshop`, `conference seminar`, `guest lecture` or `PhD examination`.
+   - `institution`, `city`, `country`, `lat`, `lon`, `year`, `mode` (`in-person`, `hybrid`, `online`, `written`, `unspecified`).
+     For online talks and remote examinations, use the host's city and coordinates; leave `lat`/`lon` empty if there is no host city (the event is then listed but not mapped).
+   - `title` for talks; `candidate` and `role` for examinations.
+   - `cv_section` (which full-CV list, for example `university_talks` or `exams_external`), `cv_order` (`0` puts it at the top of that list) and `cv_item` (a new unique id).
+   - `cv_full_text`: the item exactly as it should print in the full CV (LaTeX, same style as the neighbouring rows).
+2. Run `python3 scripts/make_map.py`.
+   It rewrites the map, the full-CV lists, the condensed long/short lists and `generated/events_stats.tex` (counts in the text and in the "At a glance" box).
+
+## Other generated pieces
+
+| Script | Reads | Writes |
+|---|---|---|
+| `scripts/funding_totals.py` | hidden amounts in `sections/funding.tex` | `generated/funding_stats.tex` (rounded totals), `generated/funding_polished.tex` (role, title, years) |
+| `scripts/conference_table.py` | conference list in `sections/service.tex` | `generated/conference_table.tex` (one row per series) |
+
+Re-run them after editing funding or conference service.
+Grant amounts and co-PIs stay in `%` comments; only the rounded totals are printed (polished versions).
+If a new conference matches no series, `conference_table.py` stops and names the item: add a pattern to `SERIES` in the script.
+Journal and grant reviewing are written once in `sections/service.tex` (`\cvrevjournal`, `\cvgrantreview`); the full CV prints the list, the polished versions print one line (`\cvrevjournal*` marks the journals named in that line).
+
+## Building
+
+### Locally
+
+Requirements: a TeX distribution with `pdflatex` and `biber`; Python 3 with `pip install -r requirements.txt` only for the scripts.
+
+```sh
+./build.sh              # all three versions
+./build.sh long short   # selected versions
+```
+
+Each version runs pdflatex → biber → pdflatex → pdflatex and prints its page count and warnings.
+Publication counts ("N journal articles", the box on page 1) come from the `.aux` file, so they need the full sequence.
+
+### In Overleaf
+
+1. Upload or sync the whole repository (including `generated/`, `figures/`, `cvdata.dbx` and `origpagecounting.sty`).
+2. Menu → Settings: Compiler = pdfLaTeX, Main document = `cv-long.tex` (or `cv-full.tex` / `cv-short.tex`).
+3. Recompile.
+   Overleaf runs biber automatically because of `backend=biber`; if references show as `??`, use "Recompile from scratch".
+
+Overleaf cannot run the Python scripts: run them locally, commit the regenerated files and sync.
