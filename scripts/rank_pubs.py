@@ -266,7 +266,7 @@ def tex_list(by_sub, themes, n, scholar):
             out += [f"  \\item \\fullcite{{{s['key']}}}" for s in lst]
             out.append("\\end{cvrankedpubs}")
         out.append("")
-    out.append(f"\\cvscholarline{{{scholar}}}")
+    out.append(f"\\cvsetscholarurl{{{scholar}}}")
     return "\n".join(out) + "\n"
 
 

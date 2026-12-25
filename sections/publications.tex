@@ -29,7 +29,16 @@
 \cvtrunctrue\cvlinktitletrue
 \iflongcv\InputIfFileExists{generated/pubs_long.tex}{}{\textbf{[generated/pubs\_long.tex missing: run scripts/rank\_pubs.py]}}\fi
 \ifshortcv\InputIfFileExists{generated/pubs_short.tex}{}{\textbf{[generated/pubs\_short.tex missing: run scripts/rank\_pubs.py]}}\fi
+\iflongcv
+\subsubsection*{Preprints and Manuscripts Under Review}
+\printbibliography[type=unpublished,heading=none,env=cvpolished]
+\par\noindent Also \cvcountnoun{chapter}{book chapter}{book chapters} and \cvcountnoun{editorial}{editorial}{editorials} (listed in the full CV).
+\fi
+\ifshortcv
+\par\medskip\noindent Also \cvcountnoun{preprint}{preprint}{preprints} under review, \cvcountnoun{chapter}{book chapter}{book chapters} and \cvcountnoun{editorial}{editorial}{editorials} (listed in the full CV).
+\fi
 \cvtruncfalse\cvlinktitlefalse
+\cvscholarline
 \fi
 
 
