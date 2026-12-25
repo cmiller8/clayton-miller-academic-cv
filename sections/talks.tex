@@ -7,13 +7,20 @@
 % International visibility of my research has been primarily through the research leadership roles outlined in the previous sections, in addition to the following lists of public research talks worldwide. I have given or been invited to give five keynote talks at several conferences and symposia. I have been invited to conduct research lectures 34 additional times with hosts from Stanford, Princeton, ETH Zurich, Yale, and numerous ASHRAE conferences.
 
 \ifpolishedcv
-\subsection*{Invited Talks and Keynotes}
+\subsection*{Talks and Examinations Worldwide}
 \hrule
 \vspace{0.2cm}
 \begin{center}
-\includegraphics[width=\ifshortcv0.85\fi\linewidth]{figures/events_map.pdf}\\[-2pt]
-{\footnotesize Locations of \cvevMappedEvents{} keynotes, invited talks, panels and Ph.D./Master's examinations; online and remote events are shown at the host's city.}
+\includegraphics[width=\linewidth]{figures/events_map.pdf}\\[1pt]
+{\footnotesize \cvevMapCaption}% computed by scripts/make_map.py
 \end{center}
+% The two highlighted lists are identical in all three versions; the condensed lists below cover the rest.
+\subsubsection*{Highlighted Major Keynote Presentations}
+\input{generated/events_full_keynotes}
+
+\subsubsection*{Externally-sponsored/Financially-supported Invited Research Talks}
+\input{generated/events_full_sponsored_talks}
+
 \iflongcv\input{generated/talks_long}\fi
 \ifshortcv\input{generated/talks_short}\fi
 \else

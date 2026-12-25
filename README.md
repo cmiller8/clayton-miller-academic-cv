@@ -5,8 +5,8 @@ Three versions of the CV are built from one shared source.
 | Version | File | Purpose | Length |
 |---|---|---|---|
 | Full | `cv-full.tex` | Master record: every entry, chronological lists, no map | 29 pages |
-| Long | `cv-long.tex` | Polished: themed publications (top 10 per subtheme), map, keynotes in full, condensed talks and exams, conference table | 17 pages |
-| Short | `cv-short.tex` | SMU website: same structure, top 5 per subtheme, talks by country, exam summary | 10 pages |
+| Long | `cv-long.tex` | Polished: themed publications (top 10 per subtheme), map, highlighted keynotes and sponsored talks as in cv-full, other talks and exams condensed, conference table | 18 pages |
+| Short | `cv-short.tex` | SMU website: same structure, top 5 per subtheme, highlighted keynotes and sponsored talks as in cv-full, other talks by country, exam summary | 10 pages |
 
 The frozen pre-split CV is kept in `legacy/` (`CV_2026-12.tex` / `.pdf`) for comparison.
 
@@ -66,13 +66,15 @@ The script docstring explains every option.
 
 1. Add one row to `data/events.csv` (columns are documented at the top of `scripts/make_map.py`):
    - `type`: `keynote`, `invited talk`, `panel`, `workshop`, `conference seminar`, `guest lecture` or `PhD examination`.
-   - `institution`, `city`, `country`, `lat`, `lon`, `year`, `mode` (`in-person`, `hybrid`, `online`, `written`, `unspecified`).
+   - `institution`, `city`, `country`, `lat`, `lon`, `year`, `mode` (`in-person`, `hybrid`, `online`, `remote`, `written`, `unspecified`).
      For online talks and remote examinations, use the host's city and coordinates; leave `lat`/`lon` empty if there is no host city (the event is then listed but not mapped).
+     On the map, `in-person` and `hybrid` give filled markers; `online`, `remote`, `written` and `unspecified` give hollow ones.
    - `title` for talks; `candidate` and `role` for examinations.
    - `cv_section` (which full-CV list, for example `university_talks` or `exams_external`), `cv_order` (`0` puts it at the top of that list) and `cv_item` (a new unique id).
    - `cv_full_text`: the item exactly as it should print in the full CV (LaTeX, same style as the neighbouring rows).
 2. Run `python3 scripts/make_map.py`.
-   It rewrites the map, the full-CV lists, the condensed long/short lists and `generated/events_stats.tex` (counts used in the text).
+   It rewrites the map, the full-CV lists, the condensed long/short lists and `generated/events_stats.tex` (counts used in the text and the map caption).
+   It also prints every plotted location with its counts and panel, and checks every map label at print size; if a check fails, the figure is not written (add the city to `NUMBERED` in the script or adjust the layout).
 
 ## Other generated pieces
 

@@ -156,6 +156,9 @@
 \ifpolishedcv
 \usepackage{enumitem}
 \setlist{itemsep=1pt, parsep=0pt, topsep=3pt, partopsep=0pt}
+\makeatletter% the same spacing for the reverse-numbered etaremune lists (not built on enumitem)
+\presetkeys[EM]{template}{itemsep=1pt, parsep=0pt, topsep=3pt, partopsep=0pt}{}
+\makeatother
 \setlength{\emergencystretch}{2em}% avoids overfull lines in long DOI-linked titles
 \makeatletter% same heading fonts as the legacy CV, less vertical space
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex\@plus -1ex \@minus -.2ex}{1.0ex \@plus .2ex}{\normalfont\large\bfseries}}
