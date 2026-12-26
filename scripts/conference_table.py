@@ -4,7 +4,10 @@
 The full list under 'Conference Organizational Leadership and Technical/Scientific
 Committees' in sections/service.tex stays the single source (cv-full prints it as is).
 This script reads it and writes generated/conference_table.tex: one row per conference
-series with its roles (each with its years) and the years served.
+series with its roles (each with its years) and the years served. The series name links
+to the most recent event of that series that has a link (\\href) in the list. In the
+Role(s) column each year links to that year's event (the first \\href of its item), so
+years there are listed one by one rather than as ranges.
 
   * roles  = bold text containing Chair/Member/Reviewer/Organizer (TPC abbreviated)
   * year   = the event date ('Nov. 2024', 'November 15-16, 2017', ...)
@@ -49,6 +52,14 @@ DATE = re.compile(r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?
                   r"(?:\d{1,2}(?:-\d{1,2})?,\s*)?((?:19|20)\d\d)")
 
 
+HREF = re.compile(r"\\href\{([^}]*)\}")
+
+
+def first_url(text):
+    m = HREF.search(text)
+    return m.group(1) if m else None
+
+
 def plain(t):
     t = re.sub(r"\\href\{[^}]*\}", "", t)
     return re.sub(r"\s+", " ", t)
@@ -79,7 +90,7 @@ def items():
             cur = ""
         elif cur is not None:
             cur += tok
-    return [(h, plain(t)) for h, t in entries]
+    return [(h, plain(t), first_url(t)) for h, t in entries]
 
 
 def roles_of(text):
@@ -108,6 +119,11 @@ def series_of(heading, text):
              "Add a (regex, name) pair to SERIES in scripts/conference_table.py")
 
 
+def linked_years(years):
+    """'2019, 2021' with each year linked to its event page (dict year -> url or None)."""
+    return ", ".join(rf"\href{{{years[y]}}}{{{y}}}" if years[y] else str(y) for y in sorted(years))
+
+
 def span(years):
     ys = sorted(set(years))
     runs, out = [[ys[0], ys[0]]], []
@@ -123,7 +139,8 @@ def span(years):
 
 def main():
     table = OrderedDict()
-    for heading, text in items():
+    links = {}  # series -> (year, url) of its most recent linked event
+    for heading, text, url in items():
         year = DATE.search(text)
         if not year:
             sys.exit(f"conference_table.py: no event date in\n  {text[:150]}")
@@ -131,9 +148,14 @@ def main():
         roles = roles_of(text)
         if not roles:
             sys.exit(f"conference_table.py: no role (bold Chair/Member/Reviewer/Organizer) in\n  {text[:150]}")
-        row = table.setdefault(series_of(heading, text), OrderedDict())
+        series = series_of(heading, text)
+        row = table.setdefault(series, OrderedDict())
+        if url and (series not in links or year > links[series][0]):
+            links[series] = (year, url)
         for r in roles:
-            row.setdefault(r, []).append(year)
+            ys = row.setdefault(r, {})
+            if not ys.get(year):
+                ys[year] = url
     # most recent series first; within a row, roles ordered by seniority (chairs first), then recency
     def rank(role):
         return (0 if "Chair" in role or "Organizer" in role else 1)
@@ -148,9 +170,10 @@ def main():
            r"\midrule"]
     for name, roles in rows:
         rs = sorted(roles.items(), key=lambda kv: (rank(kv[0]), -max(kv[1])))
-        cell = "; ".join(f"{r} ({span(ys)})" for r, ys in rs)
+        cell = "; ".join(f"{r} ({linked_years(ys)})" for r, ys in rs)
         allyears = [y for ys in roles.values() for y in ys]
-        out.append(f"{name} & {cell} & {span(allyears)}\\\\")
+        label = rf"\href{{{links[name][1]}}}{{{name}}}" if name in links else name
+        out.append(f"{label} & {cell} & {span(allyears)}\\\\")
     out += [r"\bottomrule", r"\end{tabularx}",
             r"\par\smallskip\noindent TPC = Technical Program Committee; LOC = Local Organizing Committee.}", ""]
     OUT.write_text("\n".join(out))
