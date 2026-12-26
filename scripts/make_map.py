@@ -98,8 +98,8 @@ HOME = "Singapore"                   # one dark marker (size of SIZE_CAP) with a
 WORLD_CRS = "+proj=eqearth +lon_0=0 +datum=WGS84"
 WORLD_LAT = (-45, 72)
 INSETS = [  # letter, title, lon range, lat range (widened to the panel aspect), share of the inset row width
-    ("A", "North America", (-124, -69), (24, 52), 0.30),
-    ("B", "Europe", (-9, 28), (41, 64), 0.40),
+    ("A", "North America", (-124, -69), (18, 52), 0.30),
+    ("B", "Europe", (-9, 28), (36, 64), 0.40),
     ("C", "East and Southeast Asia", (99, 141), (-3, 42), 0.30),
 ]
 # Dense clusters: numbered markers with a key under their panel ("World" = the world map), numbered
@@ -110,7 +110,7 @@ NUMBERED = OrderedDict([
             "Philadelphia, PA", "Newark, DE", "Washington, DC", "Charlottesville, VA"],    # Boston-Washington
            ["Montreal", "Toronto", "Pittsburgh, PA"]]),                                    # Great Lakes, Quebec
     ("B", [["Delft", "Rotterdam", "Eindhoven", "Ghent", "Leuven", "Aachen"],       # Benelux, western Germany
-           ["Zurich", "Zug", "Fribourg", "Lausanne"],                              # Switzerland
+           ["Karlsruhe", "Zurich", "Zug", "Fribourg", "Lausanne"],                 # Switzerland, Karlsruhe
            ["Oslo", "Gothenburg", "Aarhus", "Odense", "Lyngby", "Helsinki", "Espoo"]]),  # Scandinavia, Denmark
     ("C", []),
 ])
