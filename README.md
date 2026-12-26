@@ -4,11 +4,12 @@ Three versions of the CV are built from one shared source.
 
 | Version | File | Purpose | Length |
 |---|---|---|---|
-| Full | `cv-full.tex` | Master record: every entry, chronological lists, no map | 29 pages |
+| Full | `cv-full.tex` | Master record: every entry, chronological lists, no map | 27 pages |
 | Long | `cv-long.tex` | Polished: themed publications (top 10 per subtheme), map, highlighted keynotes and sponsored talks as in cv-full, other talks and exams condensed, conference table | 17 pages |
 | Short | `cv-short.tex` | SMU website: same structure, top 5 per subtheme, highlighted keynotes and sponsored talks as in cv-full, other talks by country, exam summary | 10 pages |
 
-The frozen pre-split CV is kept in `legacy/` (`CV_2026-12.tex` / `.pdf`) for comparison.
+The frozen pre-split CV is kept in `legacy/` (`CV_2026-12.tex` / `.pdf`) for comparison; the single-file `CV.tex` it replaced is in the git history up to commit `f74a6f5`.
+`CHANGELOG.md` records content changes up to that point.
 
 ## Where the content lives
 
@@ -69,7 +70,7 @@ The generated files are committed, so Overleaf never needs Python.
    - Within each type, entries are listed newest first, in the order they appear in `pubs.bib`.
 2. Re-run the ranking (next section) so the polished lists pick up the paper.
 3. Build and run `python3 scripts/check_counts.py` if you want to confirm the full CV still contains every legacy entry.
-4. `python3 scripts/check_authors.py` checks every printed author list in the three PDFs against the original `CV.tex` on `main` (bold Miller C, `*` on the same person, same order; truncated lists keep Miller C and the `*`).
+4. `python3 scripts/check_authors.py` checks every printed author list in the three PDFs against the original `CV.tex` at commit `f74a6f5` (bold Miller C, `*` on the same person, same order; truncated lists keep Miller C and the `*`).
 
 ## Re-running the publication ranking
 
@@ -102,10 +103,11 @@ The script docstring explains every option.
 | Script | Reads | Writes |
 |---|---|---|
 | `scripts/funding_totals.py` | hidden amounts in `sections/funding.tex` | `generated/funding_stats.tex` (rounded totals), `generated/funding_polished.tex` (role, title, years) |
-| `scripts/conference_table.py` | conference list in `sections/service.tex` | `generated/conference_table.tex` (one row per series) |
+| `scripts/conference_table.py` | conference list in `sections/service.tex` | `generated/conference_table.tex` (one row per series, linked to the event pages) |
 
 Re-run them after editing funding or conference service.
 Grant amounts and co-PIs stay in `%` comments; only the rounded totals are printed (polished versions).
+In the conference table each series name links to its most recent event, and each year in the Role(s) column links to that year's event (the first `\href` of its item in `sections/service.tex`; items without a link print the year as plain text).
 If a new conference matches no series, `conference_table.py` stops and names the item: add a pattern to `SERIES` in the script.
 Journal and grant reviewing are written once in `sections/service.tex` (`\cvrevjournal`, `\cvgrantreview`); the full CV prints the list, the polished versions print one line (`\cvrevjournal*` marks the journals named in that line).
 

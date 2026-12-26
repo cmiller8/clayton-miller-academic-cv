@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 r"""Check every rendered author list against the ORIGINAL CV.tex (before the restructuring).
 
-Source of truth: CV.tex on the `main` branch (git show main:CV.tex); if git or the branch is
-unavailable, the frozen copy legacy/CV_2026-12.tex (same publication lists) is used.
+Source of truth: CV.tex at commit f74a6f5, the last single-file CV before the restructuring
+(git show f74a6f5:CV.tex); if git or the commit is unavailable, the frozen copy
+legacy/CV_2026-12.tex (same publication lists) is used.
 
 For every publication of the original CV the script finds the entry in the compiled PDFs
 (by its title) and reads the printed author list together with the font of every glyph:
@@ -37,12 +38,13 @@ SECTIONS = ["Peer-reviewed Publications in International Journals",
             "Preprints and Manuscripts Under Review", "Book Chapters", "Editorials"]
 PDFS = ["cv-full.pdf", "cv-long.pdf", "cv-short.pdf"]
 ME = "millerc"
+ORIGINAL = "f74a6f5"  # last commit with the single-file CV.tex (Content update for 2026 annual review)
 
 
 def original_cv():
     try:
-        return subprocess.run(["git", "show", "main:CV.tex"], cwd=ROOT, capture_output=True, text=True,
-                              check=True).stdout, "main:CV.tex"
+        return subprocess.run(["git", "show", f"{ORIGINAL}:CV.tex"], cwd=ROOT, capture_output=True, text=True,
+                              check=True).stdout, f"{ORIGINAL}:CV.tex"
     except (subprocess.CalledProcessError, FileNotFoundError):
         return (ROOT / "legacy/CV_2026-12.tex").read_text(), "legacy/CV_2026-12.tex"
 
