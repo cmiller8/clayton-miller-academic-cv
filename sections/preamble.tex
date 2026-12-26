@@ -22,7 +22,7 @@
 \WarningFilter{latex}{You have requested package}
 \usepackage{fancyhdr}
 \usepackage{origpagecounting}
-\usepackage[dvips]{color}
+\usepackage{color}% driver detected automatically ([dvips] wrote invalid colour operators into the pdfLaTeX output)
 \usepackage{url}
 \usepackage{hyperref}
 \usepackage{lineno}
@@ -72,61 +72,104 @@
             doi=false, isbn=false, eprint=false, url=true]{biblatex}
 \addbibresource{pubs.bib}
 
-% Author lists: names are stored literally ({Zhang W}); annotations mark
-%   me            -> bold (Miller C)
-%   corresponding -> trailing * (corresponding author, NOT first author)
-% In polished versions (\cvtrunctrue) the list is cut after \value{cvmaxnames}
-% names, but my position and the corresponding author are always kept.
+% Author lists: names are stored as clean names (Zhang, W and Miller, C) and printed as
+% "Zhang W". Miller C is set in bold wherever he appears (matched by name), and the name
+% annotation `corresponding` (author+an = {1=corresponding}) adds a trailing *.
+% In polished versions (\cvtrunctrue) the list is cut after \value{cvmaxnames} names,
+% but Miller C and the corresponding author are always kept ("A, B, ..., Miller C, ..., Z*").
 \newif\ifcvtrunc
-\newif\ifcvlinktitle
 \newcounter{cvmaxnames}\setcounter{cvmaxnames}{6}
 \newtoggle{cvskip}
 \renewcommand*{\multinamedelim}{}
 \renewcommand*{\finalnamedelim}{}
 \makeatletter
+\newcommand*{\cv@ifme}[2]{%
+  \ifboolexpr{test {\ifdefstring{\namepartfamily}{Miller}} and test {\ifdefstring{\namepartgiven}{C}}}{#1}{#2}}
 \newcommand*{\cv@name}{%
-  \namepartfamily\ifitemannotation{corresponding}{*}{}}
+  \ifdefvoid{\namepartprefix}{}{\namepartprefix\space}%
+  \namepartfamily\ifdefvoid{\namepartgiven}{}{\space\namepartgiven}%
+  \ifitemannotation{corresponding}{*}{}}
 \DeclareNameFormat{cvauthor}{%
   \ifnumequal{\value{listcount}}{1}{\global\togglefalse{cvskip}}{}%
   \def\cv@show{1}%
   \ifcvtrunc
     \ifnumgreater{\value{listcount}}{\value{cvmaxnames}}{\def\cv@show{0}}{}%
-    \ifitemannotation{me}{\def\cv@show{1}}{}%
+    \cv@ifme{\def\cv@show{1}}{}%
     \ifitemannotation{corresponding}{\def\cv@show{1}}{}%
   \fi
   \ifnum\cv@show=1
     \ifnumgreater{\value{listcount}}{1}{\iftoggle{cvskip}{, \ldots, }{, }}{}%
     \global\togglefalse{cvskip}%
-    \ifitemannotation{me}{\textbf{\cv@name}}{\cv@name}%
+    \cv@ifme{\textbf{\cv@name}}{\cv@name}%
   \else
     \global\toggletrue{cvskip}%
   \fi
   \ifnumequal{\value{listcount}}{\value{liststop}}{\iftoggle{cvskip}{, et al}{}}{}}
+% editors of a book chapter: same short form, no bold or stars
+\DeclareNameFormat{cveditor}{%
+  \ifnumgreater{\value{listcount}}{1}{, }{}%
+  \ifdefvoid{\namepartprefix}{}{\namepartprefix\space}\namepartfamily\space\namepartgiven}
 \makeatother
 
+% Citation format (all three versions; the title links to its DOI, else to its URL)
+%   article      Authors. Title. Journal. Year;Volume:Pages.
+%   inproceedings Authors. Title. In: Proc. ACM BuildSys '22 (ACM); 2022. pp. 1--4.
+%   unpublished  Authors. Title. Preprint, SSRN; 2026. Under review.
+%   incollection Authors. Title. In: Editors, editors. Book. Publisher; Year.
+%   misc         editorials: journal or conference form, whichever fields are present
 \DeclareFieldFormat*{title}{\mkbibemph{#1}}
-\DeclareFieldFormat{url}{\url{#1}}
+\DeclareFieldFormat{pages}{#1}
+\DeclareFieldFormat{eid}{#1}
+\DeclareFieldFormat{volume}{#1}
+\DeclareFieldFormat{journaltitle}{#1}
+\DeclareFieldFormat{booktitle}{#1}
 \newbibmacro{cv:title}{%
-  \ifcvlinktitle
-    \iffieldundef{doi}
-      {\iffieldundef{url}
-         {\printfield{title}}
-         {\href{\thefield{url}}{\printfield{title}}}}
-      {\href{https://doi.org/\thefield{doi}}{\printfield{title}}}%
-  \else
-    \printfield{title}%
-  \fi}
-\newbibmacro{cv:entry}{%
+  \iffieldundef{doi}
+    {\iffieldundef{url}
+       {\printfield{title}}
+       {\href{\thefield{url}}{\printfield{title}}}}
+    {\href{https://doi.org/\thefield{doi}}{\printfield{title}}}}
+\newbibmacro{cv:head}{%
   \printnames[cvauthor]{author}\addperiod\space
-  \usebibmacro{cv:title}\addperiod\space
-  \printfield{venue}%
-  \ifcvlinktitle\else\setunit{\space}\printfield{url}\fi
+  \usebibmacro{cv:title}\addperiod\space}
+% Journal. Year;Volume:Pages.
+\newbibmacro{cv:journal}{%
+  \printfield{journaltitle}\addperiod\space
+  \printfield{year}%
+  \iffieldundef{volume}{}{;\printfield{volume}}%
+  \iffieldundef{pages}{}{:\printfield{pages}}%
+  \addperiod}
+% In: Proc. ACM BuildSys '22 (ACM); 2022. pp. 1--4.   (eid = article number -> "Art. 132008")
+\def\cvIfRange#1\bibrangedash#2\cvEnd{\ifx\relax#2\relax\expandafter\cvSecond\else\expandafter\cvFirst\fi}
+\long\def\cvFirst#1#2{#1}\long\def\cvSecond#1#2{#2}
+\newbibmacro{cv:proc}{%
+  In:\space Proc.\space\printfield{eventshort}%
+  \iflistundef{publisher}{}{\space(\printlist{publisher})}%
+  ;\space\printfield{year}\addperiod
+  \iffieldundef{pages}{}{%
+    \savefield{pages}{\cvPg}%
+    \space\expandafter\cvIfRange\cvPg\bibrangedash\cvEnd{pp.}{p.}\addnbspace\printfield{pages}\addperiod}%
+  \iffieldundef{eid}{}{\space Art.\addnbspace\printfield{eid}\addperiod}}
+\DeclareBibliographyDriver{article}{\usebibmacro{cv:head}\usebibmacro{cv:journal}\finentry}
+\DeclareBibliographyDriver{inproceedings}{\usebibmacro{cv:head}\usebibmacro{cv:proc}\finentry}
+\DeclareBibliographyDriver{unpublished}{%
+  \usebibmacro{cv:head}%
+  \printfield{howpublished};\space\printfield{year}\addperiod
+  \iffieldundef{addendum}{}{\space\printfield{addendum}\addperiod}%
+  \finentry}
+\DeclareBibliographyDriver{incollection}{%
+  \usebibmacro{cv:head}%
+  In:\space\printnames[cveditor]{editor},\space editors\addperiod\space
+  \printfield{booktitle}\addperiod\space
+  \printlist{publisher};\space\printfield{year}\addperiod
+  \finentry}
+\DeclareBibliographyDriver{misc}{%
+  \usebibmacro{cv:head}%
+  \iffieldundef{eventshort}{\usebibmacro{cv:journal}}{\usebibmacro{cv:proc}}%
   \finentry}
 \renewcommand*{\finentrypunct}{}
 \renewcommand*{\bibfont}{}% inherit \small from the CV body
 \BiblatexSplitbibDefernumbersWarningOff
-\newcommand*{\cvdeclaredriver}[1]{\DeclareBibliographyDriver{#1}{\usebibmacro{cv:entry}}}
-\forcsvlist{\cvdeclaredriver}{article,inproceedings,unpublished,incollection,misc}
 
 % Reverse-numbered list identical to the legacy etaremune lists
 \defbibenvironment{cvfull}{\begin{etaremune}}{\end{etaremune}}{\item}

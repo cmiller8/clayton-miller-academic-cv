@@ -1,4 +1,4 @@
 % cvdata.dbx -- biblatex data model extension for pubs.bib
-% venue: the publication/venue string exactly as printed in the CV (journal, vol, pages, ...)
-\DeclareDatamodelFields[type=field,datatype=literal]{venue}
-\DeclareDatamodelEntryfields{venue}
+% eventshort: short conference name + year as printed in the CV (e.g. ACM BuildSys '22)
+\DeclareDatamodelFields[type=field,datatype=literal]{eventshort}
+\DeclareDatamodelEntryfields{eventshort}

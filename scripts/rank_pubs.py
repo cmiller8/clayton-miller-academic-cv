@@ -19,7 +19,8 @@ Steps
                     discount_even_if_miller_corresponding_or_last)
   4. Per subtheme: pinned papers from data/short_pubs.yml first (in the given
      order), then by score; excluded papers are dropped.
-     Long CV = top 10, short CV = first 5 of the same list.
+     Long CV = top 10, short CV = first 5 of the same list; each subtheme list is
+     then printed newest first (ties within a year keep their rank order).
   5. Writes data/ranked_pubs.csv, generated/pubs_long.tex, generated/pubs_short.tex
      and prints the top-10 table.
 
@@ -62,12 +63,17 @@ def parse_bib(path=BIB):
         e = {"type": m.group(1).lower(), "key": m.group(2).strip()}
         for fm in re.finditer(r"^\s*([\w+]+)\s*=\s*\{(.*)\},?\s*$", m.group(3), flags=re.M):
             e[fm.group(1).lower()] = fm.group(2)
-        e["names"] = re.findall(r"\{([^{}]+)\}", e.get("author", ""))
+        # "Zhang, W and van Ameijde, J" -> ["Zhang W", "van Ameijde J"] (the form used in data/*.yml)
+        e["names"] = [re.sub(r"[{}]", "", n).replace(", ", " ")
+                      for n in re.split(r"\s+and\s+", e.get("author", "")) if n.strip()]
         ann = {}
         for part in e.get("author+an", "").split(";"):
             if "=" in part:
                 i, tags = part.split("=", 1)
-                ann[int(i)] = tags.split()
+                ann[int(i)] = tags.replace(",", " ").split()
+        for i, nm in enumerate(e["names"], 1):  # Miller C is matched by name (bold in the preamble)
+            if nm == "Miller C":
+                ann.setdefault(i, []).append("me")
         e["ann"] = ann
         kw = [k.strip() for k in e.get("keywords", "").split(",") if k.strip()]
         e["theme"] = next((k for k in kw if re.fullmatch(r"[AB]", k)), "")
@@ -263,6 +269,8 @@ def tex_list(by_sub, themes, n, scholar):
                 continue
             out.append(f"\\cvsubtheme{{{sub}}}{{{sdef['name']}}}{{{sdef['description']}}}")
             out.append("\\begin{cvrankedpubs}")
+            # the ranking picks the papers; they are printed newest first (rank breaks ties within a year)
+            lst = sorted(lst, key=lambda s: (-int(s["year"]), s["rank"]))
             out += [f"  \\item \\fullcite{{{s['key']}}}" for s in lst]
             out.append("\\end{cvrankedpubs}")
         out.append("")

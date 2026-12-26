@@ -5,7 +5,7 @@ Three versions of the CV are built from one shared source.
 | Version | File | Purpose | Length |
 |---|---|---|---|
 | Full | `cv-full.tex` | Master record: every entry, chronological lists, no map | 29 pages |
-| Long | `cv-long.tex` | Polished: themed publications (top 10 per subtheme), map, highlighted keynotes and sponsored talks as in cv-full, other talks and exams condensed, conference table | 18 pages |
+| Long | `cv-long.tex` | Polished: themed publications (top 10 per subtheme), map, highlighted keynotes and sponsored talks as in cv-full, other talks and exams condensed, conference table | 17 pages |
 | Short | `cv-short.tex` | SMU website: same structure, top 5 per subtheme, highlighted keynotes and sponsored talks as in cv-full, other talks by country, exam summary | 10 pages |
 
 The frozen pre-split CV is kept in `legacy/` (`CV_2026-12.tex` / `.pdf`) for comparison.
@@ -14,7 +14,7 @@ The frozen pre-split CV is kept in `legacy/` (`CV_2026-12.tex` / `.pdf`) for com
 
 | What | Source | Notes |
 |---|---|---|
-| Publications | `pubs.bib` | Biber data model in `cvdata.dbx` (adds the `venue` field) |
+| Publications | `pubs.bib` | Biber data model in `cvdata.dbx` (adds the `eventshort` field) |
 | Talks and examinations | `data/events.csv` | One row per event; `scripts/make_map.py` builds every list, the map and the statistics |
 | Themes and subthemes | `data/themes.yml` | Names and one-sentence descriptions |
 | Ranking overrides | `data/short_pubs.yml` | Pinned and excluded papers, other-professor discount |
@@ -32,23 +32,44 @@ The generated files are committed, so Overleaf never needs Python.
 
    ```bibtex
    @article{Miller2025-make,
-     author      = {{Miller C} and {Chua YX} and {Quintana M} and {Lei B} and {Biljecki F} and {Frei M}},
-     author+an   = {1=me corresponding},
+     author      = {Miller, C and Chua, YX and Quintana, M and Lei, B and Biljecki, F and Frei, M},
+     author+an   = {1=corresponding},
      title       = {Make yourself comfortable: Nudging urban heat and noise mitigation with ...},
-     venue       = {Build Environ. 2025;284(113388):113388.},
+     journaltitle= {Building and Environment},
+     volume      = {284},
+     pages       = {113388},
      year        = {2025},
      doi         = {10.1016/j.buildenv.2025.113388},
-     url         = {http://dx.doi.org/10.1016/j.buildenv.2025.113388},
+     keywords    = {A, A2}
+   }
+
+   @inproceedings{Miller2022-smartwatch2,
+     author      = {Miller, C and ...},
+     title       = {...},
+     eventshort  = {ACM BuildSys '22},
+     publisher   = {ACM},
+     pages       = {336--339},
+     year        = {2022},
+     doi         = {10.1145/3563357.3566135},
      keywords    = {A, A2}
    }
    ```
 
-   - Author names go in double braces exactly as printed (`{Miller C}`).
-   - `author+an` marks positions: `me` = bold Miller C, `corresponding` = trailing `*` (use it only when the corresponding author is not the first author).
+   - Authors: clean names, `Family, Initials` (`Chan, WR`, `Lorenz, C-L`, `van Ameijde, J`); they print as "Chan WR".
+     Miller C is set in bold automatically wherever he appears.
+   - `author+an = {N=corresponding}` prints a `*` after the N-th author (whoever the corresponding author is, Miller C included); separate several with `;`.
+   - Printed formats (all three CVs; the title links to the DOI, else to `url`):
+     journal `Authors. Title. Journal. Year;Volume:Pages.` (full journal name; `pages` = page range or article number);
+     conference `Authors. Title. In: Proc. <eventshort> (<publisher>); Year. pp. Pages.` (use `eid` instead of `pages` for an article number: "Art. 132008");
+     preprint `howpublished = {Preprint, SSRN}`, `addendum = {Under review}`;
+     book chapter `editor`, `booktitle`, `publisher`.
+     Volumes and pages can be taken from Crossref (`https://api.crossref.org/works/<doi>`).
+   - In cv-long and cv-short an author list is cut after 6 names, but Miller C and the corresponding author always stay visible.
    - `keywords` = theme and subtheme from `data/themes.yml` (for example `{B, B3}`), or `{unassigned}` to keep the paper out of the themed lists.
    - Within each type, entries are listed newest first, in the order they appear in `pubs.bib`.
 2. Re-run the ranking (next section) so the polished lists pick up the paper.
 3. Build and run `python3 scripts/check_counts.py` if you want to confirm the full CV still contains every legacy entry.
+4. `python3 scripts/check_authors.py` checks every printed author list in the three PDFs against the original `CV.tex` on `main` (bold Miller C, `*` on the same person, same order; truncated lists keep Miller C and the `*`).
 
 ## Re-running the publication ranking
 
@@ -57,7 +78,7 @@ python3 scripts/rank_pubs.py --fetch   # about once a year: refresh citation cou
 python3 scripts/rank_pubs.py           # re-rank from the committed data/citations.csv
 ```
 
-The script writes `data/ranked_pubs.csv`, `generated/pubs_long.tex` (top 10 per subtheme) and `generated/pubs_short.tex` (top 5).
+The script writes `data/ranked_pubs.csv`, `generated/pubs_long.tex` (top 10 per subtheme) and `generated/pubs_short.tex` (top 5); the ranking picks the papers, and each subtheme lists them newest first.
 Score = citations per year since publication × 1.5 when Miller C is first, corresponding or last author × 0.8 when another professor in `data/short_pubs.yml` is last or corresponding author (and Miller C is neither).
 To force a paper in or out, add its key to `pinned` or `excluded` in `data/short_pubs.yml`.
 The script docstring explains every option.

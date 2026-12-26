@@ -26,7 +26,7 @@
 \subsubsection*{Editorials}
 \printbibliography[type=misc,heading=none,env=cvfull]
 \else
-\cvtrunctrue\cvlinktitletrue
+\cvtrunctrue
 \iflongcv\InputIfFileExists{generated/pubs_long.tex}{}{\textbf{[generated/pubs\_long.tex missing: run scripts/rank\_pubs.py]}}\fi
 \ifshortcv\InputIfFileExists{generated/pubs_short.tex}{}{\textbf{[generated/pubs\_short.tex missing: run scripts/rank\_pubs.py]}}\fi
 \iflongcv
@@ -37,7 +37,7 @@
 \ifshortcv
 \par\medskip\noindent Also \cvcountnoun{preprint}{preprint}{preprints} under review, \cvcountnoun{chapter}{book chapter}{book chapters} and \cvcountnoun{editorial}{editorial}{editorials} (listed in the full CV).
 \fi
-\cvtruncfalse\cvlinktitlefalse
+\cvtruncfalse
 \cvscholarline
 \fi
 
